@@ -331,7 +331,7 @@ docker compose up -d
 
 # Run the service from your IDE or CLI (load .env.local first to activate the local Spring profile)
 export $(grep -v '^#' .env.local | xargs)
-./mvnw spring-boot:run -Pdev
+./mvnw spring-boot:run -Plocal
 # → API:      http://localhost:8080
 # → Actuator: http://localhost:8081/actuator/health
 # → Swagger:  http://localhost:8080/swagger-ui.html
@@ -340,52 +340,63 @@ export $(grep -v '^#' .env.local | xargs)
 
 ## Environment Variables
 
-| Variable                         | Default                               | Description                                      |
-| -------------------------------- | ------------------------------------- | ------------------------------------------------ |
-| `ROLLOUT_MODE`                   | `MULTI_TENANT`                        | Platform mode: `MULTI_TENANT` or `SINGLE_TENANT` |
-| `DB_HOST`                        | `localhost`                           | PostgreSQL host                                  |
-| `DB_PORT`                        | `5432`                                | PostgreSQL port                                  |
-| `DB_NAME`                        | `iam`                                 | Database name                                    |
-| `DB_USERNAME`                    | `svc_iam_dba`                         | Database user                                    |
-| `DB_PASSWORD`                    | `svc_iam_dba`                         | Database password                                |
-| `RABBITMQ_HOST`                  | `localhost`                           | RabbitMQ host                                    |
-| `RABBITMQ_PORT`                  | `5672`                                | RabbitMQ AMQP port                               |
-| `RABBITMQ_USERNAME`              | `svc_iam_rmq`                         | RabbitMQ user                                    |
-| `RABBITMQ_PASSWORD`              | `svc_iam_rmq`                         | RabbitMQ password                                |
-| `REDIS_HOST`                     | `localhost`                           | Redis host                                       |
-| `REDIS_PORT`                     | `6379`                                | Redis port                                       |
-| `REDIS_PASSWORD`                 | _(empty)_                             | Redis password                                   |
-| `REDIS_DATABASE`                 | `0`                                   | Redis database index                             |
-| `REDIS_TIMEOUT`                  | `PT2S`                                | Redis operation timeout                          |
-| `MAIL_HOST`                      | `localhost`                           | SMTP host                                        |
-| `MAIL_PORT`                      | `587`                                 | SMTP port                                        |
-| `MAIL_FROM`                      | `noreply@iqkv.com`                    | Sender address                                   |
-| `OBJECTSTORAGE_ENDPOINT`         | `http://localhost:9000`               | S3-compatible storage endpoint (MinIO/AWS S3)    |
-| `OBJECTSTORAGE_ACCESS_KEY`       | `minioadmin`                          | S3 access key                                    |
-| `OBJECTSTORAGE_SECRET_KEY`       | `minioadmin`                          | S3 secret key                                    |
-| `OBJECTSTORAGE_BUCKET_NAME`      | `iam-avatars`                         | S3 bucket name for avatar uploads                |
-| `OBJECTSTORAGE_REGION`           | `us-east-1`                           | S3 region                                        |
-| `OBJECTSTORAGE_SSL`              | `false`                               | Use SSL for S3 connections                       |
-| `JWT_PRIVATE_KEY_PATH`           | `classpath:keys/private.pem`          | RS256 private key                                |
-| `JWT_PUBLIC_KEY_PATH`            | `classpath:keys/public.pem`           | RS256 public key                                 |
-| `APP_BASE_URL`                   | `http://localhost:3000`               | Frontend base URL (used in email links)          |
-| `OAUTH2_ENABLED_PROVIDERS`       | `google,github`                       | Enabled built-in OAuth2/OIDC providers           |
-| `OAUTH2_BASE_URL`                | `http://localhost:8080`               | Public IAM base URL used in OAuth redirect URIs  |
-| `OAUTH2_POST_LOGIN_REDIRECT_URI` | `http://localhost:3000/auth/callback` | Frontend callback URI for browser OAuth flows    |
-| `OAUTH2_AUTO_LINK_ENABLED`       | `true`                                | Allow verified-email auto-linking for OIDC       |
-| `OIDC_ENCRYPTION_KEY`            | _(empty)_                             | AES-256-GCM key for tenant OIDC client secrets   |
-| `OAUTH2_STATE_TTL`               | `PT10M`                               | Signed OAuth state / PKCE verifier lifetime      |
-| `OAUTH2_STATE_TTL_MAX`           | `PT15M`                               | Maximum allowed OAuth state lifetime             |
-| `OAUTH2_GOOGLE_CLIENT_ID`        | _(empty)_                             | Google OAuth client ID                           |
-| `OAUTH2_GOOGLE_CLIENT_SECRET`    | _(empty)_                             | Google OAuth client secret                       |
-| `OAUTH2_GITHUB_CLIENT_ID`        | _(empty)_                             | GitHub OAuth client ID                           |
-| `OAUTH2_GITHUB_CLIENT_SECRET`    | _(empty)_                             | GitHub OAuth client secret                       |
-| `OAUTH2_MICROSOFT_CLIENT_ID`     | _(empty)_                             | Microsoft OAuth client ID                        |
-| `OAUTH2_MICROSOFT_CLIENT_SECRET` | _(empty)_                             | Microsoft OAuth client secret                    |
-| `OAUTH2_MICROSOFT_TENANT_ID`     | `common`                              | Microsoft tenant identifier for issuer discovery |
-| `DEFAULT_TENANT_KEY`             | _(empty)_                             | Default tenant key for `SINGLE_TENANT` mode      |
-| `DEFAULT_TENANT_NAME`            | `Acme Corp.`                          | Default tenant display name                      |
-| `INVITATION_TOKEN_TTL`           | `PT72H`                               | Invitation token lifetime (ISO-8601 duration)    |
+| Variable                                                | Default                                     | Description                                           |
+| ------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
+| `ROLLOUT_MODE`                                          | `MULTI_TENANT`                              | Platform mode: `MULTI_TENANT` or `SINGLE_TENANT`      |
+| `DB_HOST`                                               | `localhost`                                 | PostgreSQL host                                       |
+| `DB_PORT`                                               | `5432`                                      | PostgreSQL port                                       |
+| `DB_NAME`                                               | `iamservice`                                | Database name                                         |
+| `DB_USERNAME`                                           | `svc_iam_dba`                               | Database user                                         |
+| `DB_PASSWORD`                                           | `svc_iam_dba`                               | Database password                                     |
+| `RABBITMQ_HOST`                                         | `localhost`                                 | RabbitMQ host                                         |
+| `RABBITMQ_PORT`                                         | `5672`                                      | RabbitMQ AMQP port                                    |
+| `RABBITMQ_USERNAME`                                     | `svc_iam_rmq`                               | RabbitMQ user                                         |
+| `RABBITMQ_PASSWORD`                                     | `svc_iam_rmq`                               | RabbitMQ password                                     |
+| `REDIS_HOST`                                            | `localhost`                                 | Redis host                                            |
+| `REDIS_PORT`                                            | `6379`                                      | Redis port                                            |
+| `REDIS_PASSWORD`                                        | _(empty)_                                   | Redis password                                        |
+| `REDIS_DATABASE`                                        | `0`                                         | Redis database index                                  |
+| `REDIS_TIMEOUT`                                         | `PT2S`                                      | Redis operation timeout                               |
+| `MAIL_HOST`                                             | `localhost`                                 | SMTP host                                             |
+| `MAIL_PORT`                                             | `587`                                       | SMTP port                                             |
+| `MAIL_FROM`                                             | `noreply@iqkv.com`                          | Sender address                                        |
+| `OBJECTSTORAGE_ENDPOINT`                                | `http://localhost:9000`                     | S3-compatible storage endpoint (MinIO/AWS S3)         |
+| `OBJECTSTORAGE_ACCESS_KEY`                              | `iqkv`                                      | S3 access key                                         |
+| `OBJECTSTORAGE_SECRET_KEY`                              | `iqkv_password`                             | S3 secret key                                         |
+| `OBJECTSTORAGE_BUCKET_NAME`                             | `iam-assets`                                | S3 bucket name for avatar uploads                     |
+| `OBJECTSTORAGE_REGION`                                  | `us-east-1`                                 | S3 region                                             |
+| `OBJECTSTORAGE_SSL`                                     | `false`                                     | Use SSL for S3 connections                            |
+| `JWT_PRIVATE_KEY_PATH`                                  | `classpath:keys/private.pem`                | RS256 private key                                     |
+| `JWT_PUBLIC_KEY_PATH`                                   | `classpath:keys/public.pem`                 | RS256 public key                                      |
+| `APP_BASE_URL`                                          | `http://localhost:3000`                     | Frontend base URL (used in email links)               |
+| `OAUTH2_ENABLED_PROVIDERS`                              | `google,github`                             | Enabled built-in OAuth2/OIDC providers                |
+| `OAUTH2_BASE_URL`                                       | `http://localhost:8080`                     | Public IAM base URL used in OAuth redirect URIs       |
+| `OAUTH2_POST_LOGIN_REDIRECT_URI`                        | `http://localhost:3000/auth/callback`       | Frontend callback URI for browser OAuth flows         |
+| `OAUTH2_AUTO_LINK_ENABLED`                              | `true`                                      | Allow verified-email auto-linking for OIDC            |
+| `OIDC_ENCRYPTION_KEY`                                   | _(empty)_                                   | AES-256-GCM key for tenant OIDC client secrets        |
+| `OAUTH2_STATE_TTL`                                      | `PT10M`                                     | Signed OAuth state / PKCE verifier lifetime           |
+| `OAUTH2_STATE_TTL_MAX`                                  | `PT15M`                                     | Maximum allowed OAuth state lifetime                  |
+| `OAUTH2_GOOGLE_CLIENT_ID`                               | _(empty)_                                   | Google OAuth client ID                                |
+| `OAUTH2_GOOGLE_CLIENT_SECRET`                           | _(empty)_                                   | Google OAuth client secret                            |
+| `OAUTH2_GITHUB_CLIENT_ID`                               | _(empty)_                                   | GitHub OAuth client ID                                |
+| `OAUTH2_GITHUB_CLIENT_SECRET`                           | _(empty)_                                   | GitHub OAuth client secret                            |
+| `OAUTH2_MICROSOFT_CLIENT_ID`                            | _(empty)_                                   | Microsoft OAuth client ID                             |
+| `OAUTH2_MICROSOFT_CLIENT_SECRET`                        | _(empty)_                                   | Microsoft OAuth client secret                         |
+| `OAUTH2_MICROSOFT_TENANT_ID`                            | `common`                                    | Microsoft tenant identifier for issuer discovery      |
+| `DEFAULT_TENANT_KEY`                                    | `platform`                                  | Default tenant key for `SINGLE_TENANT` mode           |
+| `DEFAULT_TENANT_NAME`                                   | `Acme Corp.`                                | Default tenant display name                           |
+| `INVITATION_TOKEN_TTL`                                  | `PT72H`                                     | Invitation token lifetime (ISO-8601 duration)         |
+| `ENABLE_MAGIC_LINK`                                     | `true`                                      | Enable magic link passwordless authentication         |
+| `MAIL_PROVIDER`                                         | `smtp`                                      | Email transport provider: `smtp` or `resend`          |
+| `RESEND_API_KEY`                                        | _(empty)_                                   | Resend API key (required when `MAIL_PROVIDER=resend`) |
+| `MAIL_FROM_NAME`                                        | `iQ Key Value`                              | Sender display name                                   |
+| `MAIL_REPLY_TO`                                         | _(empty)_                                   | Reply-to address for outbound email                   |
+| `BILLING_SERVICE_URI`                                   | `http://foundation-billing-service`         | Billing service base URL for plan quota checks        |
+| `BILLING_PLAN_REFRESH_INTERVAL`                         | `PT10M`                                     | How often the billing plan cache is refreshed         |
+| `OBJECTSTORAGE_PUBLIC_ENDPOINT`                         | _(empty)_                                   | Public-facing S3 endpoint (CDN / proxy override)      |
+| `OBJECTSTORAGE_UPLOAD_MAX_FILE_SIZE_BYTES`              | `5242880`                                   | Max avatar upload size in bytes (default 5 MB)        |
+| `OBJECTSTORAGE_UPLOAD_PRESIGNED_URL_EXPIRATION_MINUTES` | `60`                                        | Presigned URL lifetime in minutes                     |
+| `OBJECTSTORAGE_UPLOAD_ALLOWED_MIME_TYPES`               | `image/jpeg,image/png,image/webp,image/gif` | Allowed avatar MIME types                             |
 
 Copy `.env.example` to `.env.local` (or `.env.uat` / `.env.prd`) and fill in production values.
 
@@ -451,6 +462,7 @@ The Dockerfile uses a multi-stage build: Maven compiles in `eclipse-temurin:25-j
 src/main/java/com/iqkv/foundation/iamservice/
 ├── announcement/     # Site-wide announcements, fan-out service, admin + public REST resources
 ├── authentication/   # Signin, signup, token refresh, signout, validate
+├── ban/              # Ban model and service (global + per-tenant user bans)
 ├── denylist/         # JTI denylist for token revocation
 ├── email/            # Email verification token + reaper job
 ├── invitation/       # Token-based invite flow + reaper job
