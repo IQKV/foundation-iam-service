@@ -23,7 +23,6 @@ public class Team {
 
   private UUID id;
   private String name;
-  private String slug;
   private TeamStatus status;
   private UUID createdByUserId;
   private LocalDateTime createdAt;
@@ -45,14 +44,6 @@ public class Team {
 
   public void setName(final String name) {
     this.name = name;
-  }
-
-  public String getSlug() {
-    return slug;
-  }
-
-  public void setSlug(final String slug) {
-    this.slug = slug;
   }
 
   public TeamStatus getStatus() {

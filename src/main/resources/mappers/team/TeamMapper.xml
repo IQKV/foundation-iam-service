@@ -6,7 +6,6 @@
     <resultMap id="teamResultMap" type="com.iqkv.foundation.iamservice.team.Team">
         <id property="id" column="id"/>
         <result property="name" column="name"/>
-        <result property="slug" column="slug"/>
         <result property="status" column="status"
                 typeHandler="org.apache.ibatis.type.EnumTypeHandler"/>
         <result property="createdByUserId" column="created_by_user_id"/>
@@ -17,15 +16,15 @@
     </resultMap>
 
     <insert id="insert" parameterType="com.iqkv.foundation.iamservice.team.Team">
-        INSERT INTO public.teams (id, name, slug, status, created_by_user_id,
+        INSERT INTO public.teams (id, name, status, created_by_user_id,
                                   created_at, updated_at, created_by, updated_by)
-        VALUES (#{id}, #{name}, #{slug},
+        VALUES (#{id}, #{name},
                 #{status, typeHandler=org.apache.ibatis.type.EnumTypeHandler},
                 #{createdByUserId}, #{createdAt}, #{updatedAt}, #{createdBy}, #{updatedBy})
     </insert>
 
     <select id="findById" resultMap="teamResultMap">
-        SELECT id, name, slug, status, created_by_user_id,
+        SELECT id, name, status, created_by_user_id,
                created_at, updated_at, created_by, updated_by
         FROM public.teams
         WHERE id = #{id}
@@ -33,7 +32,7 @@
     </select>
 
     <select id="findByMemberUserId" resultMap="teamResultMap">
-        SELECT t.id, t.name, t.slug, t.status, t.created_by_user_id,
+        SELECT t.id, t.name, t.status, t.created_by_user_id,
                t.created_at, t.updated_at, t.created_by, t.updated_by
         FROM public.teams t
         INNER JOIN public.team_members tm ON tm.team_id = t.id

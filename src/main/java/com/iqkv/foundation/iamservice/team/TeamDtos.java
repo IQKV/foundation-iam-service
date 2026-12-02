@@ -38,10 +38,7 @@ public final class TeamDtos {
   public record CreateTeamRequest(
       @NotBlank(message = "Name is required")
       @Size(max = 100, message = "Name must not exceed 100 characters")
-      String name,
-      @Size(max = 50, message = "Slug must not exceed 50 characters")
-      @Pattern(regexp = "^[a-z0-9-]*$", message = "Slug must contain only lowercase letters, digits, and hyphens")
-      String slug
+      String name
   ) {
   }
 
@@ -78,7 +75,6 @@ public final class TeamDtos {
   public record TeamResponse(
       UUID id,
       String name,
-      String slug,
       String status,
       UUID createdByUserId,
       LocalDateTime createdAt,
@@ -102,7 +98,6 @@ public final class TeamDtos {
   public record TeamWithMembersResponse(
       UUID id,
       String name,
-      String slug,
       String status,
       UUID createdByUserId,
       LocalDateTime createdAt,

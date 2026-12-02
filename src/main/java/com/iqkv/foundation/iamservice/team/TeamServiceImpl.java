@@ -80,7 +80,6 @@ public class TeamServiceImpl implements TeamService {
     final var team = new Team();
     team.setId(UUID.randomUUID());
     team.setName(request.name().strip());
-    team.setSlug(request.slug() != null && !request.slug().isBlank() ? request.slug().strip() : null);
     team.setStatus(TeamStatus.ACTIVE);
     team.setCreatedByUserId(callerId);
     team.setCreatedAt(LocalDateTime.now());
@@ -120,7 +119,7 @@ public class TeamServiceImpl implements TeamService {
         .map(this::toMemberResponse)
         .toList();
     return new TeamDtos.TeamWithMembersResponse(
-        team.getId(), team.getName(), team.getSlug(), team.getStatus().name(),
+        team.getId(), team.getName(), team.getStatus().name(),
         team.getCreatedByUserId(), team.getCreatedAt(), team.getUpdatedAt(), members);
   }
 
@@ -410,7 +409,7 @@ public class TeamServiceImpl implements TeamService {
 
   private TeamDtos.TeamResponse toTeamResponse(final Team team) {
     return new TeamDtos.TeamResponse(
-        team.getId(), team.getName(), team.getSlug(), team.getStatus().name(),
+        team.getId(), team.getName(), team.getStatus().name(),
         team.getCreatedByUserId(), team.getCreatedAt(), team.getUpdatedAt());
   }
 
