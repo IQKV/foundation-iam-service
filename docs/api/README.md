@@ -307,7 +307,7 @@ For existing users: only `password` is required (used to verify identity).
 
 Teams are lightweight collaboration groups within the platform workspace. All team endpoints operate under the caller's `platform` JWT tenant context — no `X-Tenant-ID` header is required.
 
-#### Team Management — `/api/v1/teams`
+#### Team Management — `/api/v1/iam/teams`
 
 | Method   | Path                               | Auth | Description                                                                        |
 | -------- | ---------------------------------- | ---- | ---------------------------------------------------------------------------------- |
@@ -322,7 +322,7 @@ Teams are lightweight collaboration groups within the platform workspace. All te
 | `GET`    | `/teams/{teamId}/invitations`      | JWT  | List pending invitations; caller must be active member                             |
 | `DELETE` | `/teams/{teamId}/invitations/{id}` | JWT  | Revoke pending invitation; inviter, `OWNER`, or `ADMIN` may revoke                 |
 
-#### Team Invitations — `/api/v1/team-invitations`
+#### Team Invitations — `/api/v1/iam/team-invitations`
 
 | Method | Path                               | Auth   | Description                                                             |
 | ------ | ---------------------------------- | ------ | ----------------------------------------------------------------------- |

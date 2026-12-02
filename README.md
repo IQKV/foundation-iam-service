@@ -170,7 +170,7 @@ Real-time delivery via WebSocket — connect to `/api/v1/iam/ws` (STOMP/SockJS):
 | `GET`    | `/invitations/{token}`                  | public                                     | Preview invitation (tenant name, authority, expiry) |
 | `POST`   | `/invitations/{token}/accept`           | public                                     | Accept invitation; returns token pair               |
 
-### Teams — `/api/v1/teams`
+### Teams — `/api/v1/iam/teams`
 
 | Method   | Path                               | Auth | Description                                                             |
 | -------- | ---------------------------------- | ---- | ----------------------------------------------------------------------- |
@@ -185,7 +185,7 @@ Real-time delivery via WebSocket — connect to `/api/v1/iam/ws` (STOMP/SockJS):
 | `GET`    | `/teams/{teamId}/invitations`      | JWT  | List pending team invitations; caller must be active member             |
 | `DELETE` | `/teams/{teamId}/invitations/{id}` | JWT  | Revoke pending invitation; inviter, `OWNER`, or `ADMIN` may revoke      |
 
-### Team Invitations — `/api/v1/team-invitations`
+### Team Invitations — `/api/v1/iam/team-invitations`
 
 | Method | Path                               | Auth   | Description                                                      |
 | ------ | ---------------------------------- | ------ | ---------------------------------------------------------------- |
