@@ -35,7 +35,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/team-invitations")
+@RequestMapping("/api/v1/iam/team-invitations")
 @Tag(name = "Team Invitations", description = "Accept or preview team invitations by token")
 public class TeamInvitationRestResource {
 

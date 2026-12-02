@@ -42,7 +42,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/teams")
+@RequestMapping("/api/v1/iam/teams")
 @Tag(name = "Teams", description = "Lightweight collaboration groups within the platform workspace")
 public class TeamRestResource {
 
@@ -71,7 +71,7 @@ public class TeamRestResource {
       @AuthenticationPrincipal final Jwt jwt) {
     final UUID callerId = UUID.fromString(jwt.getClaimAsString(JwtClaimNames.USER_ID));
     final var response = teamService.createTeam(callerId, request);
-    return ResponseEntity.created(URI.create("/api/v1/teams/" + response.id())).body(response);
+    return ResponseEntity.created(URI.create("/api/v1/iam/teams/" + response.id())).body(response);
   }
 
   @GetMapping
