@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <changeSet id="20261202000000" author="iqkv">
+        <comment>Drop the unused teams.slug column and its unique index.</comment>
+
+        <sql>DROP INDEX IF EXISTS public.idx_teams_slug;</sql>
+
+        <dropColumn tableName="teams" schemaName="public" columnName="slug"/>
+
+        <rollback>
+            <addColumn tableName="teams" schemaName="public">
+                <column name="slug" type="VARCHAR(50)"/>
+            </addColumn>
+            <sql>
+                CREATE UNIQUE INDEX idx_teams_slug
+                    ON public.teams (slug) WHERE slug IS NOT NULL;
+            </sql>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -95,7 +95,7 @@ class TeamServiceImplTest {
   @DisplayName("Should persist team and owner member, and return correct name")
   void shouldCreateTeamWithOwnerMember() {
     // Arrange
-    final var request = new TeamDtos.CreateTeamRequest("My Team", "my-team");
+    final var request = new TeamDtos.CreateTeamRequest("My Team");
 
     // Act
     final var result = teamService.createTeam(OWNER_ID, request);
@@ -106,19 +106,6 @@ class TeamServiceImplTest {
     assertThat(result.createdByUserId()).isEqualTo(OWNER_ID);
     verify(teamMapper).insert(any(Team.class));
     verify(teamMemberMapper).insert(any(TeamMember.class));
-  }
-
-  @Test
-  @DisplayName("Should set slug to null when not provided")
-  void shouldSetSlugToNullWhenNotProvided() {
-    // Arrange
-    final var request = new TeamDtos.CreateTeamRequest("My Team", null);
-
-    // Act
-    final var result = teamService.createTeam(OWNER_ID, request);
-
-    // Assert
-    assertThat(result.slug()).isNull();
   }
 
   // -------------------------------------------------------------------------
