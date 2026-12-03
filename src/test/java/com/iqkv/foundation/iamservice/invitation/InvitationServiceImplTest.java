@@ -46,6 +46,7 @@ import com.iqkv.foundation.iamservice.membership.TenantMembershipMapper;
 import com.iqkv.foundation.iamservice.tenant.Tenant;
 import com.iqkv.foundation.iamservice.tenant.TenantMapper;
 import com.iqkv.foundation.iamservice.tenant.TenantStatus;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.AccountStatus;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
@@ -91,6 +92,8 @@ class InvitationServiceImplTest {
   private PlanResolver planResolver;
   @Mock
   private com.iqkv.foundation.iamservice.team.TeamMemberMapper teamMemberMapper;
+  @Mock
+  private IamUsageReporter usageReporter;
 
   private InvitationServiceImpl invitationService;
 
@@ -116,7 +119,8 @@ class InvitationServiceImplTest {
         notificationProps,
         platformConfig,
         planResolver,
-        teamMemberMapper
+        teamMemberMapper,
+        usageReporter
     );
 
     testUser = new User();

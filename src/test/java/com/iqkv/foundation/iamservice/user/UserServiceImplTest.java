@@ -39,6 +39,7 @@ import com.iqkv.foundation.iamservice.signup.SignupResult;
 import com.iqkv.foundation.iamservice.signup.SignupStrategy;
 import com.iqkv.foundation.iamservice.tenant.Tenant;
 import com.iqkv.foundation.iamservice.tenant.TenantStatus;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.dto.UserDtos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -72,6 +73,8 @@ class UserServiceImplTest {
   private com.iqkv.foundation.iamservice.infrastructure.metrics.IamServiceMetrics metrics;
   @Mock
   private AccountLockoutManager accountLockoutManager;
+  @Mock
+  private IamUsageReporter usageReporter;
 
   private UserServiceImpl userService;
 
@@ -90,7 +93,8 @@ class UserServiceImplTest {
         signupStrategy,
         passwordEncoder,
         metrics,
-        accountLockoutManager
+        accountLockoutManager,
+        usageReporter
     );
 
     testUser = new User();

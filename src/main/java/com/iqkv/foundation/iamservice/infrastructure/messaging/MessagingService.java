@@ -21,6 +21,7 @@ import java.time.Instant;
 import com.iqkv.foundation.audit.spi.context.AuditEventEnricher;
 import com.iqkv.foundation.iamservice.infrastructure.config.RabbitMQConfig;
 import com.iqkv.foundation.iamservice.infrastructure.metrics.IamServiceMetrics;
+import com.iqkv.foundation.usage.spi.UsageReportedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.AmqpException;
@@ -139,6 +140,10 @@ public class MessagingService {
 
   public void publishUserStatusChanged(final UserEvent event) {
     publish(RabbitMQConfig.EVENTS_EXCHANGE, RabbitMQConfig.ROUTING_USER_STATUS_CHANGED, event);
+  }
+
+  public void publishUsageReported(final UsageReportedEvent event) {
+    publish(RabbitMQConfig.EVENTS_EXCHANGE, RabbitMQConfig.ROUTING_USAGE_REPORTED, event);
   }
 
   private void publish(final String exchange, final String routingKey, final Object event) {

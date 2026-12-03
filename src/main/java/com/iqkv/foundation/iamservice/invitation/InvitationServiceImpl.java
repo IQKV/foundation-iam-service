@@ -51,6 +51,7 @@ import com.iqkv.foundation.iamservice.team.TeamMemberMapper;
 import com.iqkv.foundation.iamservice.tenant.Tenant;
 import com.iqkv.foundation.iamservice.tenant.TenantMapper;
 import com.iqkv.foundation.iamservice.tenant.TenantStatus;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.AccountStatus;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
@@ -84,6 +85,7 @@ public class InvitationServiceImpl implements InvitationService {
   private final PlatformConfigurationProperties platformConfig;
   private final PlanResolver planResolver;
   private final TeamMemberMapper teamMemberMapper;
+  private final IamUsageReporter usageReporter;
 
   public InvitationServiceImpl(
       final InvitationMapper invitationMapper,
@@ -100,7 +102,8 @@ public class InvitationServiceImpl implements InvitationService {
       final NotificationConfigurationProperties notificationProps,
       final PlatformConfigurationProperties platformConfig,
       final PlanResolver planResolver,
-      final TeamMemberMapper teamMemberMapper) {
+      final TeamMemberMapper teamMemberMapper,
+      final IamUsageReporter usageReporter) {
     this.invitationMapper = invitationMapper;
     this.tenantMapper = tenantMapper;
     this.userMapper = userMapper;
@@ -116,6 +119,7 @@ public class InvitationServiceImpl implements InvitationService {
     this.platformConfig = platformConfig;
     this.planResolver = planResolver;
     this.teamMemberMapper = teamMemberMapper;
+    this.usageReporter = usageReporter;
   }
 
   // -------------------------------------------------------------------------
@@ -244,6 +248,7 @@ public class InvitationServiceImpl implements InvitationService {
     membership.setCreatedBy(user.getId().toString());
     membership.setUpdatedBy(user.getId().toString());
     membershipMapper.insert(membership);
+    usageReporter.reportMemberCountDelta(tenantKey, 1L);
 
     // Grant the invited authority
     final var authority = new TenantMemberAuthority();
@@ -618,6 +623,7 @@ public class InvitationServiceImpl implements InvitationService {
       platformMembership.setCreatedBy(user.getId().toString());
       platformMembership.setUpdatedBy(user.getId().toString());
       membershipMapper.insert(platformMembership);
+      usageReporter.reportMemberCountDelta(PLATFORM_TENANT_KEY, 1L);
 
       final var platformAuthority = new TenantMemberAuthority();
       platformAuthority.setId(UUID.randomUUID());

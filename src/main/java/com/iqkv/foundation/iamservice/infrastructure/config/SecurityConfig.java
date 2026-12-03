@@ -88,6 +88,8 @@ public class SecurityConfig {
             .requestMatchers(HttpMethod.GET, "/api/v1/iam/auth/oauth2/link/callback").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/v1/iam/auth/oauth2/providers").permitAll()
             .requestMatchers(HttpMethod.POST, "/api/v1/iam/auth/oauth2/exchange").permitAll()
+            // Internal network only — usage snapshot provider pulled by billing's reconciliation job
+            .requestMatchers("/api/v1/iam/internal/**").permitAll()
             .requestMatchers("/api/v1/iam/admin/**").hasAuthority("PLATFORM_ADMIN")
             // Team invitation preview — public (no JWT, invitee previews before logging in)
             .requestMatchers(HttpMethod.GET, "/api/v1/iam/team-invitations/*").permitAll()

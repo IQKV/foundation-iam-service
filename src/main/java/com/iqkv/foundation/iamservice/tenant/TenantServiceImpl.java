@@ -38,6 +38,7 @@ import com.iqkv.foundation.iamservice.shared.exception.UserNotFoundException;
 import com.iqkv.foundation.iamservice.shared.util.UserServiceConstants;
 import com.iqkv.foundation.iamservice.tenant.dto.TenantDtoMapper;
 import com.iqkv.foundation.iamservice.tenant.dto.TenantDtos;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.AccountStatus;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
@@ -71,6 +72,7 @@ public class TenantServiceImpl implements TenantService {
   private final UserMapper userMapper;
   private final IamServiceMetrics metrics;
   private final PlanResolver planResolver;
+  private final IamUsageReporter usageReporter;
 
   public TenantServiceImpl(final TenantMapper tenantMapper,
                            final TenantMembershipMapper membershipMapper,
@@ -78,7 +80,8 @@ public class TenantServiceImpl implements TenantService {
                            final MessagingService messagingService,
                            final UserMapper userMapper,
                            final IamServiceMetrics metrics,
-                           final PlanResolver planResolver) {
+                           final PlanResolver planResolver,
+                           final IamUsageReporter usageReporter) {
     this.tenantMapper = tenantMapper;
     this.membershipMapper = membershipMapper;
     this.authorityMapper = authorityMapper;
@@ -86,6 +89,7 @@ public class TenantServiceImpl implements TenantService {
     this.userMapper = userMapper;
     this.metrics = metrics;
     this.planResolver = planResolver;
+    this.usageReporter = usageReporter;
   }
 
   @Override
@@ -164,6 +168,7 @@ public class TenantServiceImpl implements TenantService {
     membership.setCreatedBy(ownerUserId.toString());
     membership.setUpdatedBy(ownerUserId.toString());
     membershipMapper.insert(membership);
+    usageReporter.reportMemberCountDelta(membership.getTenantKey(), 1L);
 
     final var authority = new TenantMemberAuthority();
     authority.setId(UUID.randomUUID());

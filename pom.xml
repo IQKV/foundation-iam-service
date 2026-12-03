@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.iqkv</groupId>
         <artifactId>boot-parent-pom</artifactId>
-        <version>0.24.68</version>
+        <version>0.24.69</version>
     </parent>
 
     <groupId>com.iqkv</groupId>
@@ -141,6 +141,11 @@
         <dependency>
             <groupId>com.iqkv</groupId>
             <artifactId>foundation-audit-spi</artifactId>
+        </dependency>
+        <!-- Neutral usage-metering contracts (producer event, metric keys, snapshot SPI) -->
+        <dependency>
+            <groupId>com.iqkv</groupId>
+            <artifactId>foundation-usage-spi</artifactId>
         </dependency>
 
         <!-- Object Storage: MinIO S3-compatible client -->

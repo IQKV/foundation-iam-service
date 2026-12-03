@@ -42,6 +42,7 @@ import com.iqkv.foundation.iamservice.shared.exception.InvalidPasswordException;
 import com.iqkv.foundation.iamservice.shared.exception.MembershipNotFoundException;
 import com.iqkv.foundation.iamservice.shared.exception.UserNotFoundException;
 import com.iqkv.foundation.iamservice.signup.SignupStrategy;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.dto.UserDtoMapper;
 import com.iqkv.foundation.iamservice.user.dto.UserDtos;
 import org.slf4j.Logger;
@@ -70,6 +71,7 @@ public class UserServiceImpl implements UserService {
   private final PasswordEncoder passwordEncoder;
   private final IamServiceMetrics metrics;
   private final AccountLockoutManager accountLockoutManager;
+  private final IamUsageReporter usageReporter;
 
   public UserServiceImpl(final UserMapper userMapper,
                          final TenantMembershipMapper membershipMapper,
@@ -80,7 +82,8 @@ public class UserServiceImpl implements UserService {
                          final SignupStrategy signupStrategy,
                          final PasswordEncoder passwordEncoder,
                          final IamServiceMetrics metrics,
-                         final AccountLockoutManager accountLockoutManager) {
+                         final AccountLockoutManager accountLockoutManager,
+                         final IamUsageReporter usageReporter) {
     this.userMapper = userMapper;
     this.membershipMapper = membershipMapper;
     this.emailVerificationTokenMapper = emailVerificationTokenMapper;
@@ -91,6 +94,7 @@ public class UserServiceImpl implements UserService {
     this.passwordEncoder = passwordEncoder;
     this.metrics = metrics;
     this.accountLockoutManager = accountLockoutManager;
+    this.usageReporter = usageReporter;
   }
 
   @Override
@@ -447,6 +451,7 @@ public class UserServiceImpl implements UserService {
     final TenantMembership membership = membershipMapper.findByUserIdAndTenantKey(userId, tenantKey)
         .orElseThrow(() -> new MembershipNotFoundException(userId, tenantKey));
     membershipMapper.deleteById(membership.getId());
+    usageReporter.reportMemberCountDelta(membership.getTenantKey(), -1L);
 
     userMapper.findById(userId).ifPresent(user -> userEventPublisher.publishUserRemoved(user, tenantKey));
     log.info("User membership removed: userId={}, tenantKey={}", userId, tenantKey);

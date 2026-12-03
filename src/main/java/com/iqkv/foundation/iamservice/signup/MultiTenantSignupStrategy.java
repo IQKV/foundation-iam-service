@@ -29,6 +29,7 @@ import com.iqkv.foundation.iamservice.shared.exception.UserNotFoundException;
 import com.iqkv.foundation.iamservice.shared.util.UserServiceConstants;
 import com.iqkv.foundation.iamservice.tenant.Tenant;
 import com.iqkv.foundation.iamservice.tenant.TenantMapper;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.AccountStatus;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
@@ -58,17 +59,20 @@ public class MultiTenantSignupStrategy implements SignupStrategy {
   private final TenantMembershipMapper membershipMapper;
   private final TenantMemberAuthorityMapper authorityMapper;
   private final PasswordEncoder passwordEncoder;
+  private final IamUsageReporter usageReporter;
 
   public MultiTenantSignupStrategy(final UserMapper userMapper,
                                    final TenantMapper tenantMapper,
                                    final TenantMembershipMapper membershipMapper,
                                    final TenantMemberAuthorityMapper authorityMapper,
-                                   final PasswordEncoder passwordEncoder) {
+                                   final PasswordEncoder passwordEncoder,
+                                   final IamUsageReporter usageReporter) {
     this.userMapper = userMapper;
     this.tenantMapper = tenantMapper;
     this.membershipMapper = membershipMapper;
     this.authorityMapper = authorityMapper;
     this.passwordEncoder = passwordEncoder;
+    this.usageReporter = usageReporter;
   }
 
   @Override
@@ -132,6 +136,7 @@ public class MultiTenantSignupStrategy implements SignupStrategy {
       platformMembership.setCreatedBy(user.getId().toString());
       platformMembership.setUpdatedBy(user.getId().toString());
       membershipMapper.insert(platformMembership);
+      usageReporter.reportMemberCountDelta(PLATFORM_TENANT_KEY, 1L);
 
       final var platformAuthority = new TenantMemberAuthority();
       platformAuthority.setId(UUID.randomUUID());

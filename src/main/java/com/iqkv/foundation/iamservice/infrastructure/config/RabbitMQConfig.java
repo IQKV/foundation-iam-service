@@ -68,6 +68,11 @@ public class RabbitMQConfig {
   public static final String ROUTING_SIGNIN_ATTEMPT = "auth.signin.attempt";
 
   // -------------------------------------------------------------------------
+  // Routing key — usage metering (consumed by billing's usage ledger)
+  // -------------------------------------------------------------------------
+  public static final String ROUTING_USAGE_REPORTED = "usage.reported";
+
+  // -------------------------------------------------------------------------
   // Routing keys — password mutations
   // -------------------------------------------------------------------------
   public static final String ROUTING_PASSWORD_RESET_INITIATED = "auth.password.reset.initiated";

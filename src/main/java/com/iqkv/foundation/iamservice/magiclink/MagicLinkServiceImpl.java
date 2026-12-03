@@ -53,6 +53,7 @@ import com.iqkv.foundation.iamservice.team.TeamMemberMapper;
 import com.iqkv.foundation.iamservice.tenant.DefaultTenantResolver;
 import com.iqkv.foundation.iamservice.tenant.TenantMapper;
 import com.iqkv.foundation.iamservice.tenant.TenantStatus;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
 import org.slf4j.Logger;
@@ -86,6 +87,7 @@ public class MagicLinkServiceImpl implements MagicLinkService {
   private final PlatformConfigurationProperties platformProps;
   private final Optional<DefaultTenantResolver> defaultTenantResolver;
   private final TeamMemberMapper teamMemberMapper;
+  private final IamUsageReporter usageReporter;
 
   public MagicLinkServiceImpl(
       final UserMapper userMapper,
@@ -104,7 +106,8 @@ public class MagicLinkServiceImpl implements MagicLinkService {
       final UserEventPublisher userEventPublisher,
       final PlatformConfigurationProperties platformProps,
       final Optional<DefaultTenantResolver> defaultTenantResolver,
-      final TeamMemberMapper teamMemberMapper) {
+      final TeamMemberMapper teamMemberMapper,
+      final IamUsageReporter usageReporter) {
     this.userMapper = userMapper;
     this.tenantMapper = tenantMapper;
     this.magicLinkTokenMapper = magicLinkTokenMapper;
@@ -122,6 +125,7 @@ public class MagicLinkServiceImpl implements MagicLinkService {
     this.platformProps = platformProps;
     this.defaultTenantResolver = defaultTenantResolver;
     this.teamMemberMapper = teamMemberMapper;
+    this.usageReporter = usageReporter;
   }
 
   @Override
@@ -188,6 +192,7 @@ public class MagicLinkServiceImpl implements MagicLinkService {
         membership.setCreatedBy(user.getId().toString());
         membership.setUpdatedBy(user.getId().toString());
         membershipMapper.insert(membership);
+        usageReporter.reportMemberCountDelta(resolvedTenantKey, 1L);
 
         final var memberAuthority = new TenantMemberAuthority();
         memberAuthority.setId(UUID.randomUUID());
@@ -336,6 +341,7 @@ public class MagicLinkServiceImpl implements MagicLinkService {
       platformMembership.setCreatedBy(user.getId().toString());
       platformMembership.setUpdatedBy(user.getId().toString());
       membershipMapper.insert(platformMembership);
+      usageReporter.reportMemberCountDelta(PLATFORM_TENANT_KEY, 1L);
 
       final var platformAuthority = new TenantMemberAuthority();
       platformAuthority.setId(UUID.randomUUID());

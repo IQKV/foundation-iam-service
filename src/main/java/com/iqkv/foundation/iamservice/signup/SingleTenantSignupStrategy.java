@@ -34,6 +34,7 @@ import com.iqkv.foundation.iamservice.shared.util.UserServiceConstants;
 import com.iqkv.foundation.iamservice.tenant.DefaultTenantResolver;
 import com.iqkv.foundation.iamservice.tenant.Tenant;
 import com.iqkv.foundation.iamservice.tenant.TenantMapper;
+import com.iqkv.foundation.iamservice.usage.IamUsageReporter;
 import com.iqkv.foundation.iamservice.user.AccountStatus;
 import com.iqkv.foundation.iamservice.user.User;
 import com.iqkv.foundation.iamservice.user.UserMapper;
@@ -66,6 +67,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
   private final DefaultTenantResolver defaultTenantResolver;
   private final PasswordEncoder passwordEncoder;
   private final PlanResolver planResolver;
+  private final IamUsageReporter usageReporter;
 
   public SingleTenantSignupStrategy(final UserMapper userMapper,
                                     final TenantMapper tenantMapper,
@@ -73,7 +75,8 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
                                     final TenantMemberAuthorityMapper authorityMapper,
                                     final DefaultTenantResolver defaultTenantResolver,
                                     final PasswordEncoder passwordEncoder,
-                                    final PlanResolver planResolver) {
+                                    final PlanResolver planResolver,
+                                    final IamUsageReporter usageReporter) {
     this.userMapper = userMapper;
     this.tenantMapper = tenantMapper;
     this.membershipMapper = membershipMapper;
@@ -81,6 +84,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
     this.defaultTenantResolver = defaultTenantResolver;
     this.passwordEncoder = passwordEncoder;
     this.planResolver = planResolver;
+    this.usageReporter = usageReporter;
   }
 
   private static final String PLATFORM_TENANT_KEY = "platform";
@@ -143,6 +147,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
     membership.setCreatedBy(canonicalUser.getId().toString());
     membership.setUpdatedBy(canonicalUser.getId().toString());
     membershipMapper.insert(membership);
+    usageReporter.reportMemberCountDelta(defaultTenantKey, 1L);
 
     // Step 6: Grant MEMBER authority
     final var memberAuthority = new TenantMemberAuthority();
@@ -190,6 +195,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
       platformMembership.setCreatedBy(user.getId().toString());
       platformMembership.setUpdatedBy(user.getId().toString());
       membershipMapper.insert(platformMembership);
+      usageReporter.reportMemberCountDelta(PLATFORM_TENANT_KEY, 1L);
 
       final var platformAuthority = new TenantMemberAuthority();
       platformAuthority.setId(UUID.randomUUID());
