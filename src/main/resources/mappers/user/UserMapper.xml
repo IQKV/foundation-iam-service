@@ -29,7 +29,7 @@
         (id, email, password_hash, first_name, last_name, status,
         email_verified, locale, onboarding_completed, profile_completed, created_at, updated_at, created_by, updated_by)
         VALUES
-        (#{id}, #{email}, #{passwordHash}, #{firstName}, #{lastName},
+        (#{id}, lower(trim(#{email})), #{passwordHash}, #{firstName}, #{lastName},
         #{status, typeHandler=org.apache.ibatis.type.EnumTypeHandler},
         #{emailVerified}, #{locale}, #{onboardingCompleted}, #{profileCompleted}, #{createdAt}, #{updatedAt}, #{createdBy}, #{updatedBy})
         ON CONFLICT (email) DO NOTHING
@@ -106,11 +106,11 @@
         email_verified, locale, avatar_url, last_global_signout_at,
         first_sign_in_at, onboarding_completed, profile_completed, created_at, updated_at, created_by, updated_by
         FROM public.users
-        WHERE email = #{email}
+        WHERE email = lower(trim(#{email}))
     </select>
 
     <select id="existsByEmail" resultType="boolean">
-        SELECT EXISTS (SELECT 1 FROM public.users WHERE email = #{email})
+        SELECT EXISTS (SELECT 1 FROM public.users WHERE email = lower(trim(#{email})))
     </select>
 
     <resultMap id="userWithOrganizationsResultMap"

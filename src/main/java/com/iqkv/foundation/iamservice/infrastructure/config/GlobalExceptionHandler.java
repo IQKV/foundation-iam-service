@@ -32,6 +32,7 @@ import com.iqkv.foundation.iamservice.oauth2.OidcProvisioningException;
 import com.iqkv.foundation.iamservice.shared.exception.AccountBannedException;
 import com.iqkv.foundation.iamservice.shared.exception.AccountLockedException;
 import com.iqkv.foundation.iamservice.shared.exception.AccountNotActiveException;
+import com.iqkv.foundation.iamservice.shared.exception.EmailAlreadyRegisteredException;
 import com.iqkv.foundation.iamservice.shared.exception.InvalidAccountStatusException;
 import com.iqkv.foundation.iamservice.shared.exception.InvalidObjectKeyException;
 import com.iqkv.foundation.iamservice.shared.exception.InvalidPasswordException;
@@ -522,6 +523,19 @@ public class GlobalExceptionHandler {
         msg("error.title.conflict", locale),
         409,
         msg("error.membership.already-exists", locale),
+        request);
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(pd);
+  }
+
+  @ExceptionHandler(EmailAlreadyRegisteredException.class)
+  public ResponseEntity<ProblemDetail> handleEmailAlreadyRegistered(final EmailAlreadyRegisteredException ex,
+                                                                    final HttpServletRequest request,
+                                                                    final Locale locale) {
+    log.warn("Email already registered: {}", ex.getMessage());
+    final ProblemDetail pd = problem("about:blank",
+        msg("error.title.conflict", locale),
+        409,
+        msg("error.email.already-registered", locale),
         request);
     return ResponseEntity.status(HttpStatus.CONFLICT).body(pd);
   }

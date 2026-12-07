@@ -27,6 +27,7 @@ import com.iqkv.foundation.iamservice.membership.TenantMemberAuthority;
 import com.iqkv.foundation.iamservice.membership.TenantMemberAuthorityMapper;
 import com.iqkv.foundation.iamservice.membership.TenantMembership;
 import com.iqkv.foundation.iamservice.membership.TenantMembershipMapper;
+import com.iqkv.foundation.iamservice.shared.exception.EmailAlreadyRegisteredException;
 import com.iqkv.foundation.iamservice.shared.exception.PlanMemberQuotaException;
 import com.iqkv.foundation.iamservice.shared.exception.TenantMembershipAlreadyExistsException;
 import com.iqkv.foundation.iamservice.shared.exception.TenantNotFoundException;
@@ -102,7 +103,9 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
           request.tenantName(), request.email());
     }
 
-    // Step 2: Upsert user (atomic, eliminates TOCTOU)
+    // Step 2: Upsert user (atomic, eliminates TOCTOU). A no-op insert means the
+    // (case-insensitive) email is already registered — reject instead of silently
+    // attaching a membership to the existing account.
     final var user = new User();
     user.setId(UUID.randomUUID());
     user.setEmail(request.email());
@@ -118,7 +121,10 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
     user.setCreatedBy("system");
     user.setUpdatedBy("system");
 
-    userMapper.upsertByEmail(user);
+    final int inserted = userMapper.upsertByEmail(user);
+    if (inserted == 0) {
+      throw new EmailAlreadyRegisteredException("Email already registered: " + request.email());
+    }
     final User canonicalUser = userMapper.findByEmail(request.email())
         .orElseThrow(() -> new UserNotFoundException("User not found after upsert: " + request.email()));
 

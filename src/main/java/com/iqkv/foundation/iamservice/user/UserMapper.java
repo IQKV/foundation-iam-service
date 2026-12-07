@@ -30,7 +30,13 @@ import org.apache.ibatis.cursor.Cursor;
 @Mapper
 public interface UserMapper {
 
-  void upsertByEmail(User user);
+  /**
+   * Atomically inserts the user, storing the email lower-cased/trimmed.
+   *
+   * @return the number of rows inserted: {@code 1} on success, {@code 0} when a user
+   *         with the same (case-insensitive) email already exists.
+   */
+  int upsertByEmail(User user);
 
   Optional<User> findById(UUID id);
 

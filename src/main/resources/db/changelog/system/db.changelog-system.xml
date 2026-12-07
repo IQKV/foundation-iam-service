@@ -41,6 +41,7 @@
     <include file="db/changelog/system/20261125100001-create-team-members-table.xml"/>
     <include file="db/changelog/system/20261125100002-create-team-invitations-table.xml"/>
     <include file="db/changelog/system/20261202000000-drop-teams-slug.xml"/>
+    <include file="db/changelog/system/20261207000000-normalize-user-emails.xml"/>
 
     <!-- Demo data for development and testing (context: demo) -->
     <include file="db/changelog/system/demo/master.xml"/>
