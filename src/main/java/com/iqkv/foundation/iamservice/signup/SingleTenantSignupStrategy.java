@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.UUID;
 
 import com.iqkv.foundation.entitlement.plan.PlanResolver;
+import com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties;
 import com.iqkv.foundation.iamservice.membership.MembershipStatus;
 import com.iqkv.foundation.iamservice.membership.TenantMemberAuthority;
 import com.iqkv.foundation.iamservice.membership.TenantMemberAuthorityMapper;
@@ -68,6 +69,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
   private final PasswordEncoder passwordEncoder;
   private final PlanResolver planResolver;
   private final IamUsageReporter usageReporter;
+  private final NotificationConfigurationProperties notificationProps;
 
   public SingleTenantSignupStrategy(final UserMapper userMapper,
                                     final TenantMapper tenantMapper,
@@ -76,7 +78,8 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
                                     final DefaultTenantResolver defaultTenantResolver,
                                     final PasswordEncoder passwordEncoder,
                                     final PlanResolver planResolver,
-                                    final IamUsageReporter usageReporter) {
+                                    final IamUsageReporter usageReporter,
+                                    final NotificationConfigurationProperties notificationProps) {
     this.userMapper = userMapper;
     this.tenantMapper = tenantMapper;
     this.membershipMapper = membershipMapper;
@@ -85,6 +88,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
     this.passwordEncoder = passwordEncoder;
     this.planResolver = planResolver;
     this.usageReporter = usageReporter;
+    this.notificationProps = notificationProps;
   }
 
   private static final String PLATFORM_TENANT_KEY = "platform";
@@ -107,6 +111,7 @@ public class SingleTenantSignupStrategy implements SignupStrategy {
     user.setLastName(request.lastName());
     user.setStatus(AccountStatus.ACTIVE);
     user.setEmailVerified(false);
+    user.setLocale(notificationProps.defaultLocale());
     user.setProfileCompleted(true); // name provided at signup — profile is immediately complete
     user.setCreatedAt(LocalDateTime.now());
     user.setUpdatedAt(LocalDateTime.now());

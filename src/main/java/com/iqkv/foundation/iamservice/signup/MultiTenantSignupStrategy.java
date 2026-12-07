@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties;
 import com.iqkv.foundation.iamservice.membership.MembershipStatus;
 import com.iqkv.foundation.iamservice.membership.TenantMemberAuthority;
 import com.iqkv.foundation.iamservice.membership.TenantMemberAuthorityMapper;
@@ -60,19 +61,22 @@ public class MultiTenantSignupStrategy implements SignupStrategy {
   private final TenantMemberAuthorityMapper authorityMapper;
   private final PasswordEncoder passwordEncoder;
   private final IamUsageReporter usageReporter;
+  private final NotificationConfigurationProperties notificationProps;
 
   public MultiTenantSignupStrategy(final UserMapper userMapper,
                                    final TenantMapper tenantMapper,
                                    final TenantMembershipMapper membershipMapper,
                                    final TenantMemberAuthorityMapper authorityMapper,
                                    final PasswordEncoder passwordEncoder,
-                                   final IamUsageReporter usageReporter) {
+                                   final IamUsageReporter usageReporter,
+                                   final NotificationConfigurationProperties notificationProps) {
     this.userMapper = userMapper;
     this.tenantMapper = tenantMapper;
     this.membershipMapper = membershipMapper;
     this.authorityMapper = authorityMapper;
     this.passwordEncoder = passwordEncoder;
     this.usageReporter = usageReporter;
+    this.notificationProps = notificationProps;
   }
 
   @Override
@@ -87,6 +91,7 @@ public class MultiTenantSignupStrategy implements SignupStrategy {
     user.setLastName(request.lastName());
     user.setStatus(AccountStatus.ACTIVE);
     user.setEmailVerified(false);
+    user.setLocale(notificationProps.defaultLocale());
     user.setProfileCompleted(true); // name provided at signup — profile is immediately complete
     user.setCreatedAt(LocalDateTime.now());
     user.setUpdatedAt(LocalDateTime.now());
