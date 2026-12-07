@@ -123,8 +123,8 @@ public class UserServiceImpl implements UserService {
     emailVerificationTokenMapper.insert(verificationToken);
 
     // Publish verification email notification (mode-independent, requirement 4.7)
-    final String verificationUrl = notificationProps.baseUrl()
-                                   + "/api/v1/iam/users/email/verify?token=" + tokenHex;
+    final String verificationUrl = (notificationProps.baseUrl() != null ? notificationProps.baseUrl() : "")
+                                   + "/verify-email?token=" + tokenHex;
     final var verificationPayload = new java.util.HashMap<String, Object>();
     verificationPayload.put("verificationUrl", verificationUrl);
     verificationPayload.put("firstName", canonicalUser.getFirstName() != null ? canonicalUser.getFirstName() : "");
