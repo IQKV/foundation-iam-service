@@ -20,7 +20,6 @@ import java.time.Instant;
 import java.util.List;
 
 import com.iqkv.foundation.iamservice.membership.TenantMembershipMapper;
-import com.iqkv.foundation.usage.spi.MetricKeys;
 import com.iqkv.foundation.usage.spi.MetricUnit;
 import com.iqkv.foundation.usage.spi.SubjectType;
 import com.iqkv.foundation.usage.spi.UsageSnapshot;
@@ -67,11 +66,11 @@ public class UsageSnapshotRestResource implements UsageSnapshotProvider {
   })
   public UsageSnapshotResponse snapshot(@RequestBody final UsageSnapshotRequest request) {
     if (request.subjectType() != SubjectType.TENANT
-        || (!request.metrics().isEmpty() && !request.metrics().contains(MetricKeys.PLATFORM_MEMBERS))) {
+        || (!request.metrics().isEmpty() && !request.metrics().contains(IamMetricKeys.PLATFORM_MEMBERS))) {
       return new UsageSnapshotResponse(List.of());
     }
     final long members = membershipMapper.countByTenantKey(request.subjectKey());
     return new UsageSnapshotResponse(List.of(
-        new UsageSnapshot(MetricKeys.PLATFORM_MEMBERS, MetricUnit.COUNT, members, Instant.now())));
+        new UsageSnapshot(IamMetricKeys.PLATFORM_MEMBERS, MetricUnit.COUNT, members, Instant.now())));
   }
 }

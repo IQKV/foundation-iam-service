@@ -23,7 +23,6 @@ import java.time.Instant;
 import java.util.Map;
 
 import com.iqkv.foundation.iamservice.infrastructure.messaging.MessagingService;
-import com.iqkv.foundation.usage.spi.MetricKeys;
 import com.iqkv.foundation.usage.spi.MetricUnit;
 import com.iqkv.foundation.usage.spi.SubjectType;
 import com.iqkv.foundation.usage.spi.UsageEventKind;
@@ -63,7 +62,7 @@ class IamUsageReporterTest {
     assertThat(event.eventId()).isNotBlank();
     assertThat(event.subjectType()).isEqualTo(SubjectType.TENANT);
     assertThat(event.subjectKey()).isEqualTo("tenant-1");
-    assertThat(event.metric()).isEqualTo(MetricKeys.PLATFORM_MEMBERS);
+    assertThat(event.metric()).isEqualTo(IamMetricKeys.PLATFORM_MEMBERS);
     assertThat(event.kind()).isEqualTo(UsageEventKind.DELTA);
     assertThat(event.value()).isEqualTo(1L);
     assertThat(event.unit()).isEqualTo(MetricUnit.COUNT);
@@ -87,7 +86,7 @@ class IamUsageReporterTest {
   void shouldDelegateReport() {
     // Arrange
     final var event = new UsageReportedEvent(
-        "event-1", SubjectType.USER, "user-1", MetricKeys.PLATFORM_MEMBERS,
+        "event-1", SubjectType.USER, "user-1", IamMetricKeys.PLATFORM_MEMBERS,
         UsageEventKind.SNAPSHOT, 5L, MetricUnit.COUNT, Instant.now(), "test", Map.of());
 
     // Act

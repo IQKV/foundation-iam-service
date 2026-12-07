@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 
 import com.iqkv.foundation.iamservice.membership.TenantMembershipMapper;
-import com.iqkv.foundation.usage.spi.MetricKeys;
 import com.iqkv.foundation.usage.spi.MetricUnit;
 import com.iqkv.foundation.usage.spi.SubjectType;
 import com.iqkv.foundation.usage.spi.UsageSnapshotRequest;
@@ -61,7 +60,7 @@ class UsageSnapshotRestResourceTest {
     // Assert
     assertThat(response.snapshots()).hasSize(1);
     final var snapshot = response.snapshots().get(0);
-    assertThat(snapshot.metric()).isEqualTo(MetricKeys.PLATFORM_MEMBERS);
+    assertThat(snapshot.metric()).isEqualTo(IamMetricKeys.PLATFORM_MEMBERS);
     assertThat(snapshot.unit()).isEqualTo(MetricUnit.COUNT);
     assertThat(snapshot.value()).isEqualTo(7L);
     verify(membershipMapper).countByTenantKey("tenant-1");
@@ -75,7 +74,7 @@ class UsageSnapshotRestResourceTest {
 
     // Act
     final var response = resource.snapshot(
-        new UsageSnapshotRequest(SubjectType.TENANT, "tenant-1", List.of(MetricKeys.PLATFORM_MEMBERS)));
+        new UsageSnapshotRequest(SubjectType.TENANT, "tenant-1", List.of(IamMetricKeys.PLATFORM_MEMBERS)));
 
     // Assert
     assertThat(response.snapshots()).hasSize(1);

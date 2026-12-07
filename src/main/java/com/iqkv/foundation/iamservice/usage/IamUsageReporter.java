@@ -21,7 +21,6 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.iqkv.foundation.iamservice.infrastructure.messaging.MessagingService;
-import com.iqkv.foundation.usage.spi.MetricKeys;
 import com.iqkv.foundation.usage.spi.MetricUnit;
 import com.iqkv.foundation.usage.spi.SubjectType;
 import com.iqkv.foundation.usage.spi.UsageEventKind;
@@ -65,7 +64,7 @@ public class IamUsageReporter implements UsageReporter {
         UUID.randomUUID().toString(),
         SubjectType.TENANT,
         tenantKey,
-        MetricKeys.PLATFORM_MEMBERS,
+        IamMetricKeys.PLATFORM_MEMBERS,
         UsageEventKind.DELTA,
         delta,
         MetricUnit.COUNT,
