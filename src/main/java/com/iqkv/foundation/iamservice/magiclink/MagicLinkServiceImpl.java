@@ -146,12 +146,15 @@ public class MagicLinkServiceImpl implements MagicLinkService {
       user.setUpdatedAt(LocalDateTime.now());
       user.setCreatedBy("system");
       user.setUpdatedBy("system");
-      userMapper.upsertByEmail(user);
+      final int inserted = userMapper.upsertByEmail(user);
       // Retrieve the canonical user after upsert
       user = userMapper.findByEmail(email)
           .orElseThrow(() -> new com.iqkv.foundation.iamservice.shared.exception.UserNotFoundException(
               "User not found after upsert: " + email));
-      isNewUser = true;
+      // Derive "new" from the insert outcome, not the pre-insert read: a concurrent
+      // request may have registered the same email between findByEmail and here, in
+      // which case the upsert is a no-op (0 rows) and this is NOT a new user.
+      isNewUser = inserted == 1;
     } else {
       user = userOpt.get();
       isNewUser = false;
