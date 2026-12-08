@@ -22,11 +22,13 @@ import java.util.concurrent.TimeUnit;
 
 import com.iqkv.foundation.iamservice.infrastructure.config.ObjectStorageConfigurationProperties;
 import com.iqkv.foundation.iamservice.shared.exception.InvalidObjectKeyException;
+import com.iqkv.foundation.iamservice.shared.exception.ObjectStorageUnavailableException;
 import com.iqkv.foundation.iamservice.shared.exception.UserNotFoundException;
 import com.iqkv.foundation.iamservice.user.dto.UserDtos;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioClient;
 import io.minio.RemoveObjectArgs;
+import io.minio.errors.InvalidResponseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -125,10 +127,30 @@ public class AvatarServiceImpl implements AvatarService {
               .build());
       log.debug("Presigned PUT URL generated: objectKey={}, url={}", objectKey, presignedUrl);
       return presignedUrl;
+    } catch (final InvalidResponseException e) {
+      log.error("Object storage returned an invalid response while generating presigned URL: objectKey={}", objectKey, e);
+      throw new ObjectStorageUnavailableException("Object storage service is unavailable", e);
     } catch (final Exception e) {
+      if (isConnectivityFailure(e)) {
+        log.error("Object storage is unreachable while generating presigned URL: objectKey={}", objectKey, e);
+        throw new ObjectStorageUnavailableException("Object storage service is unavailable", e);
+      }
       log.error("Failed to generate presigned URL for objectKey={}", objectKey, e);
-      throw new RuntimeException("Failed to generate presigned URL", e);
+      throw new ObjectStorageUnavailableException("Failed to generate presigned URL", e);
     }
+  }
+
+  private static boolean isConnectivityFailure(final Throwable t) {
+    Throwable cause = t;
+    while (cause != null) {
+      if (cause instanceof java.net.ConnectException
+          || cause instanceof java.net.SocketTimeoutException
+          || cause instanceof java.io.IOException) {
+        return true;
+      }
+      cause = cause.getCause();
+    }
+    return false;
   }
 
   private String buildPublicUrl(final String objectKey) {
