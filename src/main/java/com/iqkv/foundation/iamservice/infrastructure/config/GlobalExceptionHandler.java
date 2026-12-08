@@ -46,6 +46,7 @@ import com.iqkv.foundation.iamservice.shared.exception.MagicLinkRateLimitExcepti
 import com.iqkv.foundation.iamservice.shared.exception.MagicLinkTokenNotFoundException;
 import com.iqkv.foundation.iamservice.shared.exception.MembershipNotFoundException;
 import com.iqkv.foundation.iamservice.shared.exception.NoPlatformAuthorityException;
+import com.iqkv.foundation.iamservice.shared.exception.ObjectStorageUnavailableException;
 import com.iqkv.foundation.iamservice.shared.exception.PasswordResetRateLimitException;
 import com.iqkv.foundation.iamservice.shared.exception.PasswordResetTokenNotFoundException;
 import com.iqkv.foundation.iamservice.shared.exception.PlanMemberQuotaException;
@@ -662,6 +663,19 @@ public class GlobalExceptionHandler {
         msg("error.title.service-unavailable", locale),
         503,
         msg("error.detail.messaging-unavailable", locale),
+        request);
+    return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(pd);
+  }
+
+  @ExceptionHandler(ObjectStorageUnavailableException.class)
+  public ResponseEntity<ProblemDetail> handleObjectStorageUnavailable(final ObjectStorageUnavailableException ex,
+                                                                      final HttpServletRequest request,
+                                                                      final Locale locale) {
+    log.error("Object storage service error: {}", ex.getMessage(), ex);
+    final ProblemDetail pd = problem("about:blank",
+        msg("error.title.service-unavailable", locale),
+        503,
+        msg("error.detail.storage-unavailable", locale),
         request);
     return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(pd);
   }
