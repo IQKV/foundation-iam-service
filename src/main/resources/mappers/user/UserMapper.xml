@@ -474,7 +474,7 @@
                type="com.iqkv.foundation.iamservice.user.dto.UserDtos$UserSignupSeriesPoint">
         <constructor>
             <arg column="period" javaType="String"/>
-            <arg column="signups" javaType="long"/>
+            <arg column="signups" javaType="_long"/>
         </constructor>
     </resultMap>
 
