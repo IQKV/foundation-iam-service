@@ -51,6 +51,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
  *   <li>{@code GET /api/v1/iam/locales} — platform-wide locale list, stored in {@code public} schema.</li>
  *   <li>{@code GET /api/v1/iam/announcements} — platform-wide announcements, stored in {@code public} schema.</li>
  *   <li>{@code /api/v1/iam/auth/oauth2/**} — OAuth2/OIDC endpoints manage tenant resolution separately.</li>
+ *   <li>{@code /api/v1/iam/internal/**} — internal usage-snapshot provider; the caller (billing)
+ *       sends no tenant header and the endpoint scopes the tenant itself from the request body.</li>
  *   <li>{@code /.well-known/**} — public JWKS endpoint</li>
  *   <li>Actuator, API docs, Swagger UI</li>
  * </ul>
@@ -132,6 +134,12 @@ public class TenantExtractionFilter extends OncePerRequestFilter {
     // OAuth2/OIDC — authorize/callback/link flows do not use header-based tenant extraction.
     // Tenant context is carried in signed state or handled explicitly by the controller.
     if (path.startsWith("/api/v1/iam/auth/oauth2/")) {
+      return true;
+    }
+
+    // Internal usage-snapshot provider — billing calls it without a tenant header; the endpoint
+    // scopes the tenant itself from the request body's subjectKey.
+    if (path.startsWith("/api/v1/iam/internal/")) {
       return true;
     }
 
