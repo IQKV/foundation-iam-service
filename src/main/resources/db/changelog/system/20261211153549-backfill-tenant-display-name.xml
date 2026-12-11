@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <changeSet id="20261211153549-backfill-tenant-display-name" author="iqkv">
+        <comment>Backfill tenants.display_name from name for rows left empty by the profile-fields migration.</comment>
+
+        <sql>
+            UPDATE public.tenants
+            SET display_name = name
+            WHERE display_name IS NULL OR display_name = ''
+        </sql>
+
+        <rollback>
+            <sql>
+                UPDATE public.tenants
+                SET display_name = NULL
+                WHERE display_name = name
+            </sql>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
