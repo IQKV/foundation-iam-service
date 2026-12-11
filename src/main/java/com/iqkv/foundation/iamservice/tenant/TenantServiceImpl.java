@@ -236,6 +236,54 @@ public class TenantServiceImpl implements TenantService {
     return tenant;
   }
 
+  @Override
+  public Tenant updateTenantProfile(final String tenantKey,
+                                    final TenantDtos.UpdateTenantProfileRequest request) {
+    final Tenant tenant = tenantMapper.findByTenantKey(tenantKey)
+        .orElseThrow(() -> new TenantNotFoundException("Tenant not found: " + tenantKey));
+
+    if (request.displayName() != null) {
+      tenant.setDisplayName(request.displayName());
+    }
+    if (request.streetAddress() != null) {
+      tenant.setStreetAddress(request.streetAddress());
+    }
+    if (request.city() != null) {
+      tenant.setCity(request.city());
+    }
+    if (request.state() != null) {
+      tenant.setState(request.state());
+    }
+    if (request.zipCode() != null) {
+      tenant.setZipCode(request.zipCode());
+    }
+    if (request.country() != null) {
+      tenant.setCountry(request.country());
+    }
+    if (request.businessRegistrationNumber() != null) {
+      tenant.setBusinessRegistrationNumber(request.businessRegistrationNumber());
+    }
+    if (request.website() != null) {
+      tenant.setWebsite(request.website());
+    }
+    if (request.email() != null) {
+      tenant.setEmail(request.email());
+    }
+    if (request.timezone() != null) {
+      tenant.setTimezone(request.timezone());
+    }
+    if (request.currency() != null) {
+      tenant.setCurrency(request.currency());
+    }
+
+    tenant.setUpdatedAt(LocalDateTime.now());
+    tenant.setUpdatedBy("system");
+    tenantMapper.update(tenant);
+
+    log.info("Tenant profile updated: tenantKey={}", tenantKey);
+    return tenant;
+  }
+
   // ─── Platform admin ────────────────────────────────────────────────────────
 
   @Override

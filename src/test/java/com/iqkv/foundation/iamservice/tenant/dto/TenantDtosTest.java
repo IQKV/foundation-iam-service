@@ -52,8 +52,10 @@ class TenantDtosTest {
     var response = new TenantDtos.TenantResponse(
         "tenant-key",
         "Test Tenant",
+        null,
         TenantStatus.ACTIVE,
-        createdAt
+        createdAt,
+        null, null, null, null, null, null, null, null, null, null
     );
 
     assertThat(response.tenantKey()).isEqualTo("tenant-key");
@@ -181,12 +183,14 @@ class TenantDtosTest {
         id,
         "tenant-key",
         "Test Tenant",
+        null,
         TenantStatus.ACTIVE,
         true,
         "SINGLE",
         "system",
         createdAt,
-        updatedAt
+        updatedAt,
+        null, null, null, null, null, null, null, null, null, null
     );
 
     assertThat(response.id()).isEqualTo(id);
@@ -247,12 +251,14 @@ class TenantDtosTest {
         id,
         "tenant-key",
         "Test Tenant",
+        null,
         TenantStatus.ACTIVE,
         true,
         "SINGLE",
         "system",
         createdAt,
-        updatedAt
+        updatedAt,
+        null, null, null, null, null, null, null, null, null, null
     );
     var response = new TenantDtos.PagedTenantResponse(
         List.of(tenant),

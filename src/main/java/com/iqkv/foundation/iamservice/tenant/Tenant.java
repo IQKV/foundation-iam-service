@@ -24,6 +24,7 @@ public class Tenant {
   private UUID id;
   private String tenantKey;
   private String name;
+  private String displayName;
   private TenantStatus status;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
@@ -34,6 +35,16 @@ public class Tenant {
   private Boolean isInternal;
   private String activePlanCode;
   private Long purchasedSeatCount;
+  private String streetAddress;
+  private String city;
+  private String state;
+  private String zipCode;
+  private String country;
+  private String businessRegistrationNumber;
+  private String website;
+  private String email;
+  private String timezone;
+  private String currency;
 
   public UUID getId() {
     return id;
@@ -137,5 +148,93 @@ public class Tenant {
 
   public void setPurchasedSeatCount(final Long purchasedSeatCount) {
     this.purchasedSeatCount = purchasedSeatCount;
+  }
+
+  public String getDisplayName() {
+    return displayName;
+  }
+
+  public void setDisplayName(final String displayName) {
+    this.displayName = displayName;
+  }
+
+  public String getStreetAddress() {
+    return streetAddress;
+  }
+
+  public void setStreetAddress(final String streetAddress) {
+    this.streetAddress = streetAddress;
+  }
+
+  public String getCity() {
+    return city;
+  }
+
+  public void setCity(final String city) {
+    this.city = city;
+  }
+
+  public String getState() {
+    return state;
+  }
+
+  public void setState(final String state) {
+    this.state = state;
+  }
+
+  public String getZipCode() {
+    return zipCode;
+  }
+
+  public void setZipCode(final String zipCode) {
+    this.zipCode = zipCode;
+  }
+
+  public String getCountry() {
+    return country;
+  }
+
+  public void setCountry(final String country) {
+    this.country = country;
+  }
+
+  public String getBusinessRegistrationNumber() {
+    return businessRegistrationNumber;
+  }
+
+  public void setBusinessRegistrationNumber(final String businessRegistrationNumber) {
+    this.businessRegistrationNumber = businessRegistrationNumber;
+  }
+
+  public String getWebsite() {
+    return website;
+  }
+
+  public void setWebsite(final String website) {
+    this.website = website;
+  }
+
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(final String email) {
+    this.email = email;
+  }
+
+  public String getTimezone() {
+    return timezone;
+  }
+
+  public void setTimezone(final String timezone) {
+    this.timezone = timezone;
+  }
+
+  public String getCurrency() {
+    return currency;
+  }
+
+  public void setCurrency(final String currency) {
+    this.currency = currency;
   }
 }
