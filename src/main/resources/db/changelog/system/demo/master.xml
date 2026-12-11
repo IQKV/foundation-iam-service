@@ -6,14 +6,14 @@
             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
 
     <!-- Demo data migrations for development and testing (context: demo) -->
-    <include file="db/changelog/system/demo/20260331000000-demo-data.xml"/>
-    <include file="db/changelog/system/demo/20260511000000-demo-tenant-owner.xml"/>
-    <include file="db/changelog/system/demo/20260511000001-demo-admin-users.xml"/>
-    <include file="db/changelog/system/demo/20260511000002-demo-member-users.xml"/>
-    <include file="db/changelog/system/demo/20260511000003-demo-member-users-extended.xml"/>
-    <include file="db/changelog/system/demo/20260517000004-demo-e2e-users.xml"/>
-    <include file="db/changelog/system/demo/20260525000000-demo-locales.xml"/>
-    <include file="db/changelog/system/demo/20260528000000-demo-platform-e2e-users.xml"/>
-    <include file="db/changelog/system/demo/20260528100000-demo-platform-memberships.xml"/>
-    <include file="db/changelog/system/demo/20260706000000-demo-users-onboarding-completed.xml"/>
+    <include file="db/changelog/system/demo/20260331172121-demo-data.xml"/>
+    <include file="db/changelog/system/demo/20260511210155-demo-tenant-owner.xml"/>
+    <include file="db/changelog/system/demo/20260511210156-demo-admin-users.xml"/>
+    <include file="db/changelog/system/demo/20260511210157-demo-member-users.xml"/>
+    <include file="db/changelog/system/demo/20260512172348-demo-member-users-extended.xml"/>
+    <include file="db/changelog/system/demo/20260517110116-demo-e2e-users.xml"/>
+    <include file="db/changelog/system/demo/20260525111501-demo-locales.xml"/>
+    <include file="db/changelog/system/demo/20260528144909-demo-platform-e2e-users.xml"/>
+    <include file="db/changelog/system/demo/20260528171323-demo-platform-memberships.xml"/>
+    <include file="db/changelog/system/demo/20260706190216-demo-users-onboarding-completed.xml"/>
 </databaseChangeLog>
