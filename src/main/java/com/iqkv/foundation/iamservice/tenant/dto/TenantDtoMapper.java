@@ -35,8 +35,19 @@ public final class TenantDtoMapper {
     return new TenantDtos.TenantResponse(
         tenant.getTenantKey(),
         tenant.getName(),
+        tenant.getDisplayName(),
         tenant.getStatus(),
-        tenant.getCreatedAt());
+        tenant.getCreatedAt(),
+        tenant.getStreetAddress(),
+        tenant.getCity(),
+        tenant.getState(),
+        tenant.getZipCode(),
+        tenant.getCountry(),
+        tenant.getBusinessRegistrationNumber(),
+        tenant.getWebsite(),
+        tenant.getEmail(),
+        tenant.getTimezone(),
+        tenant.getCurrency());
   }
 
   /**
@@ -48,12 +59,23 @@ public final class TenantDtoMapper {
         tenant.getId(),
         tenant.getTenantKey(),
         tenant.getName(),
+        tenant.getDisplayName(),
         tenant.getStatus(),
         tenant.getIsDefault(),
         tenant.getTenantModeOrigin(),
         tenant.getCreatedBy(),
         tenant.getCreatedAt(),
-        tenant.getUpdatedAt());
+        tenant.getUpdatedAt(),
+        tenant.getStreetAddress(),
+        tenant.getCity(),
+        tenant.getState(),
+        tenant.getZipCode(),
+        tenant.getCountry(),
+        tenant.getBusinessRegistrationNumber(),
+        tenant.getWebsite(),
+        tenant.getEmail(),
+        tenant.getTimezone(),
+        tenant.getCurrency());
   }
 
   /**

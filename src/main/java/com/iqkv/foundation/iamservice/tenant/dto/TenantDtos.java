@@ -43,13 +43,43 @@ public final class TenantDtos {
   }
 
   /**
+   * Self-service profile update: company info and regional settings.
+   * All fields are optional — absent values leave the existing data unchanged.
+   */
+  public record UpdateTenantProfileRequest(
+      @Size(max = 255) String displayName,
+      @Size(max = 255) String streetAddress,
+      @Size(max = 100) String city,
+      @Size(max = 100) String state,
+      @Size(max = 20) String zipCode,
+      @Size(max = 100) String country,
+      @Size(max = 100) String businessRegistrationNumber,
+      @Size(max = 255) String website,
+      @Size(max = 255) String email,
+      @Size(max = 64) String timezone,
+      @Size(max = 8) String currency
+  ) {
+  }
+
+  /**
    * Slim response used by the self-service tenant endpoint.
    */
   public record TenantResponse(
       String tenantKey,
       String name,
+      String displayName,
       TenantStatus status,
-      LocalDateTime createdAt
+      LocalDateTime createdAt,
+      String streetAddress,
+      String city,
+      String state,
+      String zipCode,
+      String country,
+      String businessRegistrationNumber,
+      String website,
+      String email,
+      String timezone,
+      String currency
   ) {
   }
 
@@ -121,12 +151,23 @@ public final class TenantDtos {
       UUID id,
       String tenantKey,
       String name,
+      String displayName,
       TenantStatus status,
       Boolean isDefault,
       String tenantModeOrigin,
       String createdBy,
       LocalDateTime createdAt,
-      LocalDateTime updatedAt) {
+      LocalDateTime updatedAt,
+      String streetAddress,
+      String city,
+      String state,
+      String zipCode,
+      String country,
+      String businessRegistrationNumber,
+      String website,
+      String email,
+      String timezone,
+      String currency) {
   }
 
   /**

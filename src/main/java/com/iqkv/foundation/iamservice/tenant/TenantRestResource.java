@@ -137,9 +137,44 @@ public class TenantRestResource {
     return ResponseEntity.ok(new TenantDtos.TenantResponse(
         updated.tenantKey(),
         updated.name(),
+        updated.displayName(),
         updated.status(),
-        updated.createdAt()
+        updated.createdAt(),
+        updated.streetAddress(),
+        updated.city(),
+        updated.state(),
+        updated.zipCode(),
+        updated.country(),
+        updated.businessRegistrationNumber(),
+        updated.website(),
+        updated.email(),
+        updated.timezone(),
+        updated.currency()
     ));
+  }
+
+  @PatchMapping("/{tenantKey}/profile")
+  @PreAuthorize("hasAnyAuthority('TENANT_OWNER', 'ADMIN')")
+  @Operation(summary = "Update tenant company profile and regional settings",
+             description = "Updates display name, address, contact and regional fields. All fields are optional.")
+  @Parameter(name = "X-Tenant-ID", in = ParameterIn.HEADER, required = true,
+             description = "8-char alphanumeric tenantKey (e.g. xk7f2b9a)")
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Profile updated"),
+      @ApiResponse(responseCode = "400", description = "Validation error"),
+      @ApiResponse(responseCode = "403", description = "Access denied"),
+      @ApiResponse(responseCode = "404", description = "Tenant not found")
+  })
+  public ResponseEntity<TenantDtos.TenantResponse> updateTenantProfile(
+      @PathVariable final String tenantKey,
+      @Valid @RequestBody final TenantDtos.UpdateTenantProfileRequest request,
+      @AuthenticationPrincipal final Jwt jwt) {
+    final String tokenTenantId = jwt.getClaimAsString(JwtClaimNames.TENANT_ID);
+    if (!Objects.equals(tenantKey, tokenTenantId)) {
+      throw new TenantContextMismatchException("Tenant context mismatch");
+    }
+    final Tenant tenant = tenantService.updateTenantProfile(tenantKey, request);
+    return ResponseEntity.ok(TenantDtoMapper.toResponse(tenant));
   }
 
   @PatchMapping("/{tenantKey}/status")

@@ -99,6 +99,17 @@ public interface TenantService {
    */
   Tenant retryProvisioning(String tenantKey);
 
+  /**
+   * Updates company profile and regional settings for a tenant (self-service).
+   * Only non-null fields in the request are applied.
+   *
+   * @param tenantKey the tenant's unique key
+   * @param request   profile update payload; any field may be {@code null}
+   * @return the updated {@link Tenant}
+   * @throws com.iqkv.foundation.iamservice.shared.exception.TenantNotFoundException if no tenant exists with the given key
+   */
+  Tenant updateTenantProfile(String tenantKey, TenantDtos.UpdateTenantProfileRequest request);
+
   // ─── Platform admin ────────────────────────────────────────────────────────
 
   /**
