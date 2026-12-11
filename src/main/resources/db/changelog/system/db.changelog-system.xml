@@ -43,6 +43,7 @@
     <include file="db/changelog/system/20261202000000-drop-teams-slug.xml"/>
     <include file="db/changelog/system/20261207000000-normalize-user-emails.xml"/>
     <include file="db/changelog/system/20261211000000-add-profile-fields-to-tenants.xml"/>
+    <include file="db/changelog/system/20261211000001-backfill-tenant-display-name.xml"/>
 
     <!-- Demo data for development and testing (context: demo) -->
     <include file="db/changelog/system/demo/master.xml"/>
