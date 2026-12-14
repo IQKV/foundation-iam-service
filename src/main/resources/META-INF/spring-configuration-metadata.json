@@ -108,13 +108,13 @@
         },
         {
             "name": "iqkv.notification.mail",
-            "type": "com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties$Mail",
-            "sourceType": "com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties"
+            "type": "com.iqkv.foundation.mail.MailProperties",
+            "sourceType": "com.iqkv.foundation.mail.MailProperties"
         },
         {
             "name": "iqkv.notification.mail.resend",
-            "type": "com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties$Mail$Resend",
-            "sourceType": "com.iqkv.foundation.iamservice.infrastructure.config.NotificationConfigurationProperties$Mail"
+            "type": "com.iqkv.foundation.mail.MailProperties$Resend",
+            "sourceType": "com.iqkv.foundation.mail.MailProperties"
         },
         {
             "name": "iqkv.liquibase",
