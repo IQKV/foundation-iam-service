@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd">
+
+    <changeSet id="20261215120000-add-logo-url-to-tenants" author="iqkv">
+        <addColumn tableName="tenants" schemaName="public">
+            <column name="logo_url" type="VARCHAR(500)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <sql>
+            COMMENT ON COLUMN public.tenants.logo_url IS
+                'Publicly reachable URL of the company logo stored in object storage.';
+        </sql>
+
+        <rollback>
+            <dropColumn tableName="tenants" schemaName="public" columnName="logo_url"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

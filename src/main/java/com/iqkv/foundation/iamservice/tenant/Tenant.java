@@ -25,6 +25,7 @@ public class Tenant {
   private String tenantKey;
   private String name;
   private String displayName;
+  private String logoUrl;
   private TenantStatus status;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
@@ -156,6 +157,14 @@ public class Tenant {
 
   public void setDisplayName(final String displayName) {
     this.displayName = displayName;
+  }
+
+  public String getLogoUrl() {
+    return logoUrl;
+  }
+
+  public void setLogoUrl(final String logoUrl) {
+    this.logoUrl = logoUrl;
   }
 
   public String getStreetAddress() {

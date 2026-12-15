@@ -43,6 +43,29 @@ public final class TenantDtos {
   }
 
   /**
+   * Response returned when a company logo upload is initiated.
+   * The client PUTs the file to {@code presignedUploadUrl} then calls confirm with {@code objectKey}.
+   */
+  public record LogoUploadInitResponse(
+      String presignedUploadUrl,
+      String objectKey,
+      int expiresInMinutes) {
+  }
+
+  /**
+   * Confirms a completed company logo upload with the object key returned by the initiate call.
+   */
+  public record LogoConfirmRequest(
+      @NotBlank String objectKey) {
+  }
+
+  /**
+   * Publicly reachable company logo URL; {@code logoUrl} is null when the tenant has no logo.
+   */
+  public record LogoResponse(String logoUrl) {
+  }
+
+  /**
    * Self-service profile update: company info and regional settings.
    * All fields are optional — absent values leave the existing data unchanged.
    */
@@ -68,6 +91,7 @@ public final class TenantDtos {
       String tenantKey,
       String name,
       String displayName,
+      String logoUrl,
       TenantStatus status,
       LocalDateTime createdAt,
       String streetAddress,
@@ -152,6 +176,7 @@ public final class TenantDtos {
       String tenantKey,
       String name,
       String displayName,
+      String logoUrl,
       TenantStatus status,
       Boolean isDefault,
       String tenantModeOrigin,

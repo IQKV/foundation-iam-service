@@ -46,12 +46,25 @@ class TenantDtosTest {
   }
 
   @Test
+  @DisplayName("Should create LogoUploadInitResponse and LogoResponse")
+  void shouldCreateLogoResponses() {
+    var init = new TenantDtos.LogoUploadInitResponse("https://s3/put", "logos/tk/1.jpg", 15);
+    var response = new TenantDtos.LogoResponse("https://cdn/tk/logo.jpg");
+
+    assertThat(init.presignedUploadUrl()).isEqualTo("https://s3/put");
+    assertThat(init.objectKey()).isEqualTo("logos/tk/1.jpg");
+    assertThat(init.expiresInMinutes()).isEqualTo(15);
+    assertThat(response.logoUrl()).isEqualTo("https://cdn/tk/logo.jpg");
+  }
+
+  @Test
   @DisplayName("Should create TenantResponse")
   void shouldCreateTenantResponse() {
     var createdAt = LocalDateTime.now();
     var response = new TenantDtos.TenantResponse(
         "tenant-key",
         "Test Tenant",
+        null,
         null,
         TenantStatus.ACTIVE,
         createdAt,
@@ -184,6 +197,7 @@ class TenantDtosTest {
         "tenant-key",
         "Test Tenant",
         null,
+        null,
         TenantStatus.ACTIVE,
         true,
         "SINGLE",
@@ -251,6 +265,7 @@ class TenantDtosTest {
         id,
         "tenant-key",
         "Test Tenant",
+        null,
         null,
         TenantStatus.ACTIVE,
         true,

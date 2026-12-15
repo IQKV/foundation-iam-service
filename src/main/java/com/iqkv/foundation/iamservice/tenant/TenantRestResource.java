@@ -38,6 +38,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -61,17 +62,20 @@ import org.springframework.web.bind.annotation.RestController;
 public class TenantRestResource {
 
   private final TenantService tenantService;
+  private final TenantLogoService tenantLogoService;
   private final UserService userService;
   private final MembershipService membershipService;
   private final BanService banService;
   private final PlanFeatureGuard planFeatureGuard;
 
   public TenantRestResource(final TenantService tenantService,
+                            final TenantLogoService tenantLogoService,
                             final UserService userService,
                             final MembershipService membershipService,
                             final BanService banService,
                             final PlanFeatureGuard planFeatureGuard) {
     this.tenantService = tenantService;
+    this.tenantLogoService = tenantLogoService;
     this.userService = userService;
     this.membershipService = membershipService;
     this.banService = banService;
@@ -138,6 +142,7 @@ public class TenantRestResource {
         updated.tenantKey(),
         updated.name(),
         updated.displayName(),
+        updated.logoUrl(),
         updated.status(),
         updated.createdAt(),
         updated.streetAddress(),
@@ -175,6 +180,91 @@ public class TenantRestResource {
     }
     final Tenant tenant = tenantService.updateTenantProfile(tenantKey, request);
     return ResponseEntity.ok(TenantDtoMapper.toResponse(tenant));
+  }
+
+  @PostMapping("/{tenantKey}/logo")
+  @PreAuthorize("hasAnyAuthority('TENANT_OWNER', 'ADMIN')")
+  @Operation(summary = "Initiate company logo upload",
+             description = "Generates a presigned S3 PUT URL for direct upload of the company logo. "
+                 + "After uploading, confirm with POST /{tenantKey}/logo/confirm. Requires TENANT_OWNER or ADMIN authority.")
+  @Parameter(name = "X-Tenant-ID", in = ParameterIn.HEADER, required = true,
+             description = "8-char alphanumeric tenantKey (e.g. xk7f2b9a)")
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Presigned upload URL returned"),
+      @ApiResponse(responseCode = "403", description = "Access denied"),
+      @ApiResponse(responseCode = "404", description = "Tenant not found"),
+      @ApiResponse(responseCode = "503", description = "Object storage unavailable")
+  })
+  public ResponseEntity<TenantDtos.LogoUploadInitResponse> initiateLogoUpload(
+      @PathVariable final String tenantKey,
+      @AuthenticationPrincipal final Jwt jwt) {
+    final String tokenTenantId = jwt.getClaimAsString(JwtClaimNames.TENANT_ID);
+    if (!Objects.equals(tenantKey, tokenTenantId)) {
+      throw new TenantContextMismatchException("Tenant context mismatch");
+    }
+    return ResponseEntity.ok(tenantLogoService.initiateUpload(tenantKey));
+  }
+
+  @PostMapping("/{tenantKey}/logo/confirm")
+  @PreAuthorize("hasAnyAuthority('TENANT_OWNER', 'ADMIN')")
+  @Operation(summary = "Confirm company logo upload",
+             description = "Persists the company logo URL after the client has PUT the file to the presigned URL. "
+                 + "Requires TENANT_OWNER or ADMIN authority.")
+  @Parameter(name = "X-Tenant-ID", in = ParameterIn.HEADER, required = true,
+             description = "8-char alphanumeric tenantKey (e.g. xk7f2b9a)")
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Logo URL persisted"),
+      @ApiResponse(responseCode = "400", description = "Validation error"),
+      @ApiResponse(responseCode = "403", description = "Access denied"),
+      @ApiResponse(responseCode = "404", description = "Tenant not found")
+  })
+  public ResponseEntity<TenantDtos.LogoResponse> confirmLogoUpload(
+      @PathVariable final String tenantKey,
+      @Valid @RequestBody final TenantDtos.LogoConfirmRequest request,
+      @AuthenticationPrincipal final Jwt jwt) {
+    final String tokenTenantId = jwt.getClaimAsString(JwtClaimNames.TENANT_ID);
+    if (!Objects.equals(tenantKey, tokenTenantId)) {
+      throw new TenantContextMismatchException("Tenant context mismatch");
+    }
+    return ResponseEntity.ok(tenantLogoService.confirmUpload(tenantKey, request.objectKey()));
+  }
+
+  @DeleteMapping("/{tenantKey}/logo")
+  @PreAuthorize("hasAnyAuthority('TENANT_OWNER', 'ADMIN')")
+  @Operation(summary = "Delete company logo",
+             description = "Removes the company logo from object storage and clears the tenant's logo URL. "
+                 + "Requires TENANT_OWNER or ADMIN authority.")
+  @Parameter(name = "X-Tenant-ID", in = ParameterIn.HEADER, required = true,
+             description = "8-char alphanumeric tenantKey (e.g. xk7f2b9a)")
+  @ApiResponses({
+      @ApiResponse(responseCode = "204", description = "Logo deleted"),
+      @ApiResponse(responseCode = "403", description = "Access denied"),
+      @ApiResponse(responseCode = "404", description = "Tenant not found")
+  })
+  public ResponseEntity<Void> deleteLogo(
+      @PathVariable final String tenantKey,
+      @AuthenticationPrincipal final Jwt jwt) {
+    final String tokenTenantId = jwt.getClaimAsString(JwtClaimNames.TENANT_ID);
+    if (!Objects.equals(tenantKey, tokenTenantId)) {
+      throw new TenantContextMismatchException("Tenant context mismatch");
+    }
+    tenantLogoService.deleteLogo(tenantKey);
+    return ResponseEntity.noContent().build();
+  }
+
+  @GetMapping("/{tenantKey}/logo")
+  @PreAuthorize("permitAll()")
+  @SecurityRequirements
+  @Operation(summary = "Get public company logo",
+             description = "Returns the publicly reachable company logo URL for the tenant. "
+                 + "No authentication required — used by signin pages and transactional emails for branding. "
+                 + "The logoUrl is null when the tenant has no logo.")
+  @ApiResponses({
+      @ApiResponse(responseCode = "200", description = "Logo URL returned (may be null)"),
+      @ApiResponse(responseCode = "404", description = "Tenant not found")
+  })
+  public ResponseEntity<TenantDtos.LogoResponse> getLogo(@PathVariable final String tenantKey) {
+    return ResponseEntity.ok(tenantLogoService.getLogo(tenantKey));
   }
 
   @PatchMapping("/{tenantKey}/status")

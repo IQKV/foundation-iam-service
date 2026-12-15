@@ -8,6 +8,7 @@
         <result property="tenantKey" column="tenant_key"/>
         <result property="name" column="name"/>
         <result property="displayName" column="display_name"/>
+        <result property="logoUrl" column="logo_url"/>
         <result property="status" column="status"
                 typeHandler="org.apache.ibatis.type.EnumTypeHandler"/>
         <result property="createdAt" column="created_at"/>
@@ -42,19 +43,19 @@
     </insert>
 
     <select id="findByTenantKey" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         WHERE tenant_key = #{tenantKey}
     </select>
 
     <select id="findById" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         WHERE id = #{id}
     </select>
 
     <select id="findAll" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         <where>
             <if test="search != null and search != ''">
@@ -118,12 +119,19 @@
         WHERE tenant_key = #{tenantKey}
     </update>
 
+    <update id="updateLogoUrl">
+        UPDATE public.tenants
+        SET logo_url = #{logoUrl},
+        updated_at = CURRENT_TIMESTAMP
+        WHERE tenant_key = #{tenantKey}
+    </update>
+
     <delete id="deleteByTenantKey">
         DELETE FROM public.tenants WHERE tenant_key = #{tenantKey}
     </delete>
 
     <select id="findByStatus" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         WHERE status = #{status}
     </select>
@@ -140,7 +148,7 @@
     </update>
 
     <select id="findStuckProvisioning" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         WHERE status = 'PROVISIONING'
         AND created_at &lt; #{olderThan}
@@ -171,7 +179,7 @@
     </select>
 
     <select id="findDefaultTenant" resultMap="tenantResultMap">
-        SELECT id, tenant_key, name, display_name, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
+        SELECT id, tenant_key, name, display_name, logo_url, status, created_at, updated_at, created_by, updated_by, is_default, tenant_mode_origin, is_internal, active_plan_code, purchased_seat_count, street_address, city, state, zip_code, country, business_registration_number, website, email, timezone, currency
         FROM public.tenants
         WHERE is_default = true
         LIMIT 1
