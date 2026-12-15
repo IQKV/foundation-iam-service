@@ -44,6 +44,15 @@ public interface TenantMapper {
   void update(Tenant tenant);
 
   /**
+   * Sets {@code logo_url} for the given tenant.
+   * Called after a company logo upload is confirmed or removed.
+   *
+   * @param tenantKey the tenant's unique key
+   * @param logoUrl   the publicly reachable logo URL; may be null to clear
+   */
+  void updateLogoUrl(@Param("tenantKey") String tenantKey, @Param("logoUrl") String logoUrl);
+
+  /**
    * Sets {@code active_plan_code} for the given tenant.
    * Called when a {@code subscription.created} or {@code subscription.updated} event is received.
    *

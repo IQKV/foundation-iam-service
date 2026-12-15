@@ -96,6 +96,8 @@ public class SecurityConfig {
             // Invitation accept flow — public (no JWT required)
             .requestMatchers(HttpMethod.GET, "/api/v1/iam/invitations/*").permitAll()
             .requestMatchers(HttpMethod.POST, "/api/v1/iam/invitations/*/accept").permitAll()
+            // Public company logo URL — anonymous branding for signin pages and emails
+            .requestMatchers(HttpMethod.GET, "/api/v1/iam/tenants/*/logo").permitAll()
             .requestMatchers(HttpMethod.GET, "/api/v1/iam/tenants/**").hasAnyAuthority("TENANT_OWNER", "ADMIN")
             .requestMatchers(HttpMethod.PATCH, "/api/v1/iam/tenants/**").hasAnyAuthority("TENANT_OWNER", "ADMIN")
             .anyRequest().authenticated()
