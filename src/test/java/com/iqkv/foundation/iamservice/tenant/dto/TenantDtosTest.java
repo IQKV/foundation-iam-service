@@ -90,11 +90,25 @@ class TenantDtosTest {
   void shouldCreateAdminUpdateTenantRequest() {
     var request = new TenantDtos.AdminUpdateTenantRequest(
         "Updated Name",
-        TenantStatus.SUSPENDED
+        TenantStatus.SUSPENDED,
+        "Updated Display",
+        "1 Main St",
+        "Springfield",
+        "IL",
+        "62701",
+        "USA",
+        "BRN-1",
+        "https://acme.test",
+        "ops@acme.test",
+        "America/Chicago",
+        "USD"
     );
 
     assertThat(request.name()).isEqualTo("Updated Name");
     assertThat(request.status()).isEqualTo(TenantStatus.SUSPENDED);
+    assertThat(request.displayName()).isEqualTo("Updated Display");
+    assertThat(request.city()).isEqualTo("Springfield");
+    assertThat(request.currency()).isEqualTo("USD");
   }
 
   @Test

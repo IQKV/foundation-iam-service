@@ -228,8 +228,10 @@ public class TenantAdminRestResource {
 
   @PatchMapping("/{tenantKey}")
   @Operation(summary = "Partially update tenant",
-             description = "Updates only the provided fields. Omitted fields are left unchanged. "
-                           + "Status transitions follow the same allowed-transitions rules as the self-service endpoint.")
+             description = "Updates only the provided fields — name, status, display name, address and "
+                           + "regional settings. Omitted fields are left unchanged. The company logo is managed "
+                           + "separately via the logo endpoints. Status transitions follow the same "
+                           + "allowed-transitions rules as the self-service endpoint.")
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Tenant patched"),
       @ApiResponse(responseCode = "400", description = "Validation error or invalid status transition", content = @Content),
@@ -240,7 +242,7 @@ public class TenantAdminRestResource {
   })
   public ResponseEntity<TenantDtos.AdminTenantResponse> patchTenant(
       @Parameter(description = "8-char tenant key") @PathVariable String tenantKey,
-      @RequestBody TenantDtos.AdminUpdateTenantRequest request) {
+      @Valid @RequestBody TenantDtos.AdminUpdateTenantRequest request) {
     return ResponseEntity.ok(tenantService.patchTenant(tenantKey, request));
   }
 
