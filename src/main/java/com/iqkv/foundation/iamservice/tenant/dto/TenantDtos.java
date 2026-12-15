@@ -120,10 +120,22 @@ public final class TenantDtos {
   /**
    * Request body for partial tenant update (PATCH semantics).
    * Any field may be {@code null} to indicate no change.
+   * Covers every editable tenant field except the company logo, which has its own endpoints.
    */
   public record AdminUpdateTenantRequest(
       @Size(max = 100) String name,
-      TenantStatus status) {
+      TenantStatus status,
+      @Size(max = 255) String displayName,
+      @Size(max = 255) String streetAddress,
+      @Size(max = 100) String city,
+      @Size(max = 100) String state,
+      @Size(max = 20) String zipCode,
+      @Size(max = 100) String country,
+      @Size(max = 100) String businessRegistrationNumber,
+      @Size(max = 255) String website,
+      @Size(max = 255) String email,
+      @Size(max = 64) String timezone,
+      @Size(max = 8) String currency) {
   }
 
   public record AdminUpdateMemberAuthoritiesRequest(
