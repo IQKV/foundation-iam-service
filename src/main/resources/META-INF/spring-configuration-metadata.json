@@ -507,18 +507,6 @@
             "defaultValue": "PT1H"
         },
         {
-            "name": "iqkv.tenancy.default-tenant-key",
-            "type": "java.lang.String",
-            "description": "NanoID key of the default tenant used in SINGLE tenancy mode. Must be exactly 8 lowercase alphanumeric characters [a-z0-9]. Auto-generated if blank.",
-            "defaultValue": "platform"
-        },
-        {
-            "name": "iqkv.tenancy.default-tenant-name",
-            "type": "java.lang.String",
-            "description": "Display name for the default tenant in SINGLE tenancy mode.",
-            "defaultValue": "Acme Corp."
-        },
-        {
             "name": "iqkv.tenancy.schema-prefix",
             "type": "java.lang.String",
             "description": "PostgreSQL schema name prefix for tenant schemas.",

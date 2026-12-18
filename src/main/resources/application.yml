@@ -170,13 +170,6 @@ iqkv:
     # How often the plan catalog cache is refreshed (ISO-8601 duration)
     plan-refresh-interval: ${BILLING_PLAN_REFRESH_INTERVAL:PT10M}
   tenancy:
-    # Default tenant key for SINGLE_TENANT mode (optional)
-    # If not provided, will be resolved from database or auto-generated
-    # Format: 8-character NanoID using alphabet [a-z0-9]
-    # Example: abc12345
-    default-tenant-key: platform
-    # Display name for the default tenant in SINGLE_TENANT mode
-    default-tenant-name: ${DEFAULT_TENANT_NAME:Acme Corp.}
     schema-prefix: t_
     default-schema: public
     provisioning-timeout: PT10M

@@ -16,7 +16,6 @@
 
 package com.iqkv.foundation.iamservice.tenant;
 
-import com.iqkv.foundation.iamservice.infrastructure.config.TenancyConfigurationProperties;
 import com.iqkv.foundation.iamservice.infrastructure.messaging.MessagingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,16 +47,13 @@ public class SingleTenantBootstrapStrategy implements TenantBootstrapStrategy, A
   private final DefaultTenantResolver defaultTenantResolver;
   private final TenantMapper tenantMapper;
   private final MessagingService messagingService;
-  private final TenancyConfigurationProperties tenancyConfig;
 
   public SingleTenantBootstrapStrategy(final DefaultTenantResolver defaultTenantResolver,
                                        final TenantMapper tenantMapper,
-                                       final MessagingService messagingService,
-                                       final TenancyConfigurationProperties tenancyConfig) {
+                                       final MessagingService messagingService) {
     this.defaultTenantResolver = defaultTenantResolver;
     this.tenantMapper = tenantMapper;
     this.messagingService = messagingService;
-    this.tenancyConfig = tenancyConfig;
   }
 
   @Override
@@ -81,20 +77,14 @@ public class SingleTenantBootstrapStrategy implements TenantBootstrapStrategy, A
       // Verify the tenant now exists (it should after resolution)
       final var tenant = tenantMapper.findByTenantKey(tenantKey);
       if (tenant.isPresent() && Boolean.TRUE.equals(tenant.get().getIsDefault())) {
-        final String tenantName = resolveTenantName();
         log.info("Single-tenant mode: default tenant newly created, publishing tenant.created event for key={}", tenantKey);
         // Publish with null owner fields — single-tenant bootstrap has no owner
-        messagingService.publishTenantCreated(tenantKey, tenantName, null, null);
+        messagingService.publishTenantCreated(tenantKey, DefaultTenantResolverImpl.DEFAULT_TENANT_NAME, null, null);
       }
     } else {
       log.info("Single-tenant mode: default tenant already exists, skipping event publication. key={}", tenantKey);
     }
 
     log.info("Single-tenant mode: default tenant bootstrapped successfully. key={}", tenantKey);
-  }
-
-  private String resolveTenantName() {
-    final String configuredName = tenancyConfig.defaultTenantName();
-    return (configuredName != null && !configuredName.isBlank()) ? configuredName : "Acme Corp.";
   }
 }

@@ -21,9 +21,8 @@ package com.iqkv.foundation.iamservice.tenant;
  *
  * <p>The resolution follows a priority chain:
  * <ol>
- *   <li>{@code iqkv.tenancy.default-tenant-key} configuration property (if set and valid NanoID format)</li>
  *   <li>Database row where {@code is_default = true}</li>
- *   <li>Generate a new NanoID and insert a new tenant row with {@code is_default = true}</li>
+ *   <li>Insert a new tenant row with key {@code "platform"} and name {@code "Personal Workspace"}</li>
  * </ol>
  */
 public interface DefaultTenantResolver {

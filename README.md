@@ -410,8 +410,6 @@ export $(grep -v '^#' .env.local | xargs)
 | `OAUTH2_MICROSOFT_CLIENT_ID`                            | _(empty)_                                   | Microsoft OAuth client ID                             |
 | `OAUTH2_MICROSOFT_CLIENT_SECRET`                        | _(empty)_                                   | Microsoft OAuth client secret                         |
 | `OAUTH2_MICROSOFT_TENANT_ID`                            | `common`                                    | Microsoft tenant identifier for issuer discovery      |
-| `DEFAULT_TENANT_KEY`                                    | `platform`                                  | Default tenant key for `SINGLE_TENANT` mode           |
-| `DEFAULT_TENANT_NAME`                                   | `Acme Corp.`                                | Default tenant display name                           |
 | `INVITATION_TOKEN_TTL`                                  | `PT72H`                                     | Invitation token lifetime (ISO-8601 duration)         |
 | `ENABLE_MAGIC_LINK`                                     | `true`                                      | Enable magic link passwordless authentication         |
 | `MAIL_PROVIDER`                                         | `smtp`                                      | Email transport provider: `smtp` or `resend`          |
