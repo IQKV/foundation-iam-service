@@ -1,6 +1,6 @@
-> ## What is this service all about?
+> ## What is this template all about?
 >
-> Multi-tenant Identity and Access Management microservice for the iQ Key Value platform. A single user account can belong to multiple tenants with different authorities in each.
+> A production-ready starter kit that comes with the routine checks already in place — CI build, commit-message and pull-request title validation, and automated dependency updates. It lets you start from working functionality rather than wiring the basics from scratch.
 
 ---
 
