@@ -1,4 +1,4 @@
-# Foundation IAM Service 🔐
+# Foundation IAM Service
 
 Identity and Access Management microservice for the Key Value Platform. Owns user accounts, tenant lifecycle, memberships, and RS256 token issuance. Handles the full identity lifecycle — signup, authentication, token management, tenant provisioning, and brute-force protection.
 
@@ -484,17 +484,13 @@ src/main/java/com/iqkv/foundation/iamservice/
 └── infrastructure/   # Spring config, security, persistence, messaging, metrics
 ```
 
-## License
-
-This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
-
 ## Contributing
 
 Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ---
 
-## 🧩 Boilerplate Architecture
+## Boilerplate Architecture
 
 - **Persistence**: MyBatis with XML mappers + PostgreSQL; Liquibase manages both system and per-tenant schema migrations; `is_default` column on `public.tenants` marks the single-mode default tenant with a partial unique index
 - **Messaging**: RabbitMQ for async domain events (tenant provisioning, notifications, announcements); ShedLock guards scheduled cleanup jobs (expired tokens, stuck tenants); dead-letter exchange (`iqkv.dlx`) routes failed messages to `iqkv.dlq`
@@ -513,3 +509,7 @@ Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of 
 - **Quality Tools**: Checkstyle, JaCoCo (60% gate), ArchUnit, commit convention enforcement
 
 > See [AGENTS.md](AGENTS.md) for repository structure, DDD patterns, and agent guidelines.
+
+## License
+
+This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.

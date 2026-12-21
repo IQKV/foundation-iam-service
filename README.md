@@ -1,15 +1,10 @@
-> ## 🤔 What is this service all about?
+> ## What is this service all about?
 >
-> - Multi-tenant Identity and Access Management microservice for the iQ Key Value platform.
-> - A single user account can belong to multiple tenants with different authorities in each.
-> - Make the project easy to maintain with **8 issue templates**.
-> - Quick-start documentation
-> - Manage issues with **20 issue labels**.
-> - Make _community healthier_ with all the guides like code of conduct, contributing, support, security...
+> Multi-tenant Identity and Access Management microservice for the iQ Key Value platform. A single user account can belong to multiple tenants with different authorities in each.
 
 ---
 
-# 🔐 iQ Key Value IAM Service
+# iQ Key Value IAM Service
 
 Multi-tenant Identity and Access Management microservice. Handles the full identity lifecycle — signup, authentication, token management, tenant provisioning, in-app notifications, and brute-force protection.
 
@@ -509,17 +504,13 @@ src/main/java/com/iqkv/foundation/iamservice/
 └── infrastructure/   # Spring config, security, persistence, messaging, metrics
 ```
 
-## License
-
-This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
-
 ## Contributing
 
 Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ---
 
-## 🧩 Boilerplate Architecture
+## Boilerplate Architecture
 
 - **Persistence**: MyBatis with XML mappers + PostgreSQL; Liquibase manages both system and per-tenant schema migrations; `is_default` column on `public.tenants` marks the single-mode default tenant with a partial unique index
 - **Messaging**: RabbitMQ for async domain events (tenant provisioning, notifications, announcements); ShedLock guards scheduled cleanup jobs (expired tokens, stuck tenants); dead-letter exchange (`iqkv.dlx`) routes failed messages to `iqkv.dlq`
@@ -538,3 +529,7 @@ Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of 
 - **Quality Tools**: Checkstyle, JaCoCo (60% gate), ArchUnit, commit convention enforcement
 
 > See [AGENTS.md](AGENTS.md) for repository structure, DDD patterns, and agent guidelines.
+
+## License
+
+This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
