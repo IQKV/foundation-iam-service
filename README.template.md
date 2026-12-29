@@ -66,29 +66,29 @@ WebSocket (STOMP/SockJS): connect to `/api/v1/iam/ws`, subscribe to
 
 ### Endpoint groups
 
-| Group | Base path | Auth |
-| ----- | --------- | ---- |
-| [Authentication](./docs/api/README.md#authentication) | `/auth` | mixed |
-| [Magic link](./docs/api/README.md#magic-link-authentication) | `/auth/magic-link` | public |
-| [OAuth2 / OIDC](./docs/api/README.md#oauth2oidc-authentication) | `/auth/oauth2` | mixed |
-| [Platform admin account](./docs/api/README.md#platform-admin-account) | `/auth/admin/me` | `PLATFORM_ADMIN` |
-| [User profile](./docs/api/README.md#user-profile) | `/users/me` | JWT |
-| [Password reset](./docs/api/README.md#password-reset) | `/users/password` | public |
-| [Email verification](./docs/api/README.md#email-verification) | `/users/email` | public |
-| [In-app notifications](./docs/api/README.md#in-app-notifications) | `/users/notifications` | JWT |
-| [Announcements](./docs/api/README.md#announcements-public) | `/announcements` | public |
-| [Tenant management](./docs/api/README.md#tenant-management) | `/tenants` | JWT |
-| [Tenant SSO](./docs/api/README.md#tenant-sso-configuration) | `/tenants/sso` | `TENANT_OWNER` |
-| [Invitations](./docs/api/README.md#invitations-tenant-scoped) | `/tenants/{key}/invitations` | `TENANT_OWNER`/`ADMIN` |
-| [Teams](./docs/api/README.md#teams) | `/teams` | JWT |
-| [Team invitations](./docs/api/README.md#team-invitations----apiv1iamteam-invitations) | `/team-invitations` | mixed |
-| [Locales](./docs/api/README.md#locales) | `/locales` | public |
-| [Admin — users](./docs/api/README.md#platform-admin--users) | `/admin/users` | `PLATFORM_ADMIN` |
-| [Admin — tenants](./docs/api/README.md#platform-admin--tenants) | `/admin/tenants` | `PLATFORM_ADMIN` |
-| [Admin — invitations](./docs/api/README.md#platform-admin--invitations) | `/admin/invitations` | `PLATFORM_ADMIN` |
-| [Admin — announcements](./docs/api/README.md#platform-admin--announcements) | `/admin/announcements` | `PLATFORM_ADMIN` |
-| [Admin — health notes](./docs/api/README.md#platform-admin--platform-health-notes) | `/admin/platform-notes` | `PLATFORM_ADMIN` |
-| [Admin — OIDC remediation](./docs/api/README.md#platform-admin--oidc) | `/admin/oidc/users` | `PLATFORM_ADMIN` |
+| Group                                                                                 | Base path                    | Auth                   |
+| ------------------------------------------------------------------------------------- | ---------------------------- | ---------------------- |
+| [Authentication](./docs/api/README.md#authentication)                                 | `/auth`                      | mixed                  |
+| [Magic link](./docs/api/README.md#magic-link-authentication)                          | `/auth/magic-link`           | public                 |
+| [OAuth2 / OIDC](./docs/api/README.md#oauth2oidc-authentication)                       | `/auth/oauth2`               | mixed                  |
+| [Platform admin account](./docs/api/README.md#platform-admin-account)                 | `/auth/admin/me`             | `PLATFORM_ADMIN`       |
+| [User profile](./docs/api/README.md#user-profile)                                     | `/users/me`                  | JWT                    |
+| [Password reset](./docs/api/README.md#password-reset)                                 | `/users/password`            | public                 |
+| [Email verification](./docs/api/README.md#email-verification)                         | `/users/email`               | public                 |
+| [In-app notifications](./docs/api/README.md#in-app-notifications)                     | `/users/notifications`       | JWT                    |
+| [Announcements](./docs/api/README.md#announcements-public)                            | `/announcements`             | public                 |
+| [Tenant management](./docs/api/README.md#tenant-management)                           | `/tenants`                   | JWT                    |
+| [Tenant SSO](./docs/api/README.md#tenant-sso-configuration)                           | `/tenants/sso`               | `TENANT_OWNER`         |
+| [Invitations](./docs/api/README.md#invitations-tenant-scoped)                         | `/tenants/{key}/invitations` | `TENANT_OWNER`/`ADMIN` |
+| [Teams](./docs/api/README.md#teams)                                                   | `/teams`                     | JWT                    |
+| [Team invitations](./docs/api/README.md#team-invitations----apiv1iamteam-invitations) | `/team-invitations`          | mixed                  |
+| [Locales](./docs/api/README.md#locales)                                               | `/locales`                   | public                 |
+| [Admin — users](./docs/api/README.md#platform-admin--users)                           | `/admin/users`               | `PLATFORM_ADMIN`       |
+| [Admin — tenants](./docs/api/README.md#platform-admin--tenants)                       | `/admin/tenants`             | `PLATFORM_ADMIN`       |
+| [Admin — invitations](./docs/api/README.md#platform-admin--invitations)               | `/admin/invitations`         | `PLATFORM_ADMIN`       |
+| [Admin — announcements](./docs/api/README.md#platform-admin--announcements)           | `/admin/announcements`       | `PLATFORM_ADMIN`       |
+| [Admin — health notes](./docs/api/README.md#platform-admin--platform-health-notes)    | `/admin/platform-notes`      | `PLATFORM_ADMIN`       |
+| [Admin — OIDC remediation](./docs/api/README.md#platform-admin--oidc)                 | `/admin/oidc/users`          | `PLATFORM_ADMIN`       |
 
 Full endpoint tables with request/response details: [docs/api/README.md](./docs/api/README.md)
 
@@ -98,12 +98,12 @@ Full endpoint tables with request/response details: [docs/api/README.md](./docs/
 
 The service publishes lifecycle events to RabbitMQ exchange `iqkv.events` (Topic).
 
-| Routing key prefix | Events |
-| ------------------ | ------ |
-| `tenant.*` | `created`, `provisioned`, `provisioning_failed`, `updated`, `suspended`, `deleted` |
-| `user.*` | `created`, `updated`, `deleted`, `removed`, `invited` |
-| `notification.iam.email` | Transactional email + in-app notification + WebSocket push |
-| `announcement.publish` | Fan-out to all users in batches + WebSocket broadcast |
+| Routing key prefix       | Events                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `tenant.*`               | `created`, `provisioned`, `provisioning_failed`, `updated`, `suspended`, `deleted` |
+| `user.*`                 | `created`, `updated`, `deleted`, `removed`, `invited`                              |
+| `notification.iam.email` | Transactional email + in-app notification + WebSocket push                         |
+| `announcement.publish`   | Fan-out to all users in batches + WebSocket broadcast                              |
 
 Failed messages route to `iqkv.dlx` → `iqkv.dlq`.
 
